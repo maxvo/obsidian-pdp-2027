@@ -1,0 +1,32 @@
+filters:
+  and:
+    - file.inFolder("050_revisoes")
+    - file.ext == "md"
+properties:
+  note.semana:
+    displayName: Semana
+  note.foco_pdp_pct:
+    displayName: "% Entregáveis PDP"
+  note.gestao_pct:
+    displayName: "% Gestão & Time"
+  note.overhead_pct:
+    displayName: "% Overhead"
+  note.alinhamento_semana:
+    displayName: Alinhamento (1-5)
+views:
+  - type: table
+    name: Histórico Semanal
+    order:
+      - file.name
+      - foco_pdp_pct
+      - gestao_pct
+      - overhead_pct
+      - alinhamento_semana
+    sort:
+      - property: file.name
+        direction: DESC
+    summaries:
+      foco_pdp_pct: Average
+      gestao_pct: Average
+      overhead_pct: Average
+      alinhamento_semana: Average

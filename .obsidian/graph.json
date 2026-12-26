@@ -1,0 +1,44 @@
+{
+  "collapse-filter": true,
+  "search": "file:\"00_Dashboard_PDP_2027\" OR path:010_foco OR path:020_objetivo OR path:030_resultado OR path:040_entrega",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "file:\"00_Dashboard_PDP_2027\"",
+      "color": {
+        "a": 1,
+        "rgb": 16096779
+      }
+    },
+    {
+      "query": "path:010_foco",
+      "color": {
+        "a": 1,
+        "rgb": 6514417
+      }
+    },
+    {
+      "query": "path:020_objetivo OR path:030_resultado OR path:040_entrega",
+      "color": {
+        "a": 1,
+        "rgb": 6583435
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": true,
+  "textFadeMultiplier": 0.5,
+  "nodeSizeMultiplier": 1.6,
+  "lineSizeMultiplier": 2,
+  "collapse-forces": false,
+  "centerStrength": 0.346309500867219,
+  "repelStrength": 9.5162844478705,
+  "linkStrength": 1,
+  "linkDistance": 101,
+  "scale": 0.3923015044423431,
+  "close": true
+}

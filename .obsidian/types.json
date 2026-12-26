@@ -1,0 +1,26 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "codigo": "text",
+    "pilar": "text",
+    "trilha": "text",
+    "foco": "text",
+    "objetivo": "multitext",
+    "resultado": "multitext",
+    "tipo": "text",
+    "status": "text",
+    "quarter": "text",
+    "startDate": "date",
+    "dueDate": "date",
+    "meta": "number",
+    "atual": "number",
+    "unidade": "text",
+    "semana": "text",
+    "foco_pdp_pct": "number",
+    "gestao_pct": "number",
+    "overhead_pct": "number",
+    "alinhamento_semana": "number"
+  }
+}

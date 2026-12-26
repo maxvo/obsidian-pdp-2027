@@ -1,0 +1,56 @@
+filters:
+  and:
+    - file.inFolder("030_resultado")
+    - file.ext == "md"
+formulas:
+  progresso: if(meta && meta > 0, ((if(atual, atual, 0) / meta) * 100).round(0).toString() + "%", "—")
+  status_label: if(status == "done", "✅ Concluído", if(status == "in-progress", "🔄 Em andamento", if(status == "dropped", "⛔ Cancelado", "📋 Backlog")))
+properties:
+  note.codigo:
+    displayName: Código
+  note.pilar:
+    displayName: Pilar
+  note.objetivo:
+    displayName: Objetivo
+  note.atual:
+    displayName: Atual
+  note.meta:
+    displayName: Meta
+  note.unidade:
+    displayName: Unidade
+  formula.progresso:
+    displayName: Progresso
+  formula.status_label:
+    displayName: Status
+views:
+  - type: table
+    name: KRs por Pilar
+    groupBy:
+      property: pilar
+      direction: ASC
+    order:
+      - codigo
+      - file.name
+      - atual
+      - meta
+      - unidade
+      - formula.progresso
+      - formula.status_label
+    sort:
+      - property: codigo
+        direction: ASC
+  - type: table
+    name: Todos os KRs
+    order:
+      - codigo
+      - pilar
+      - file.name
+      - objetivo
+      - atual
+      - meta
+      - unidade
+      - formula.progresso
+      - formula.status_label
+    sort:
+      - property: codigo
+        direction: ASC

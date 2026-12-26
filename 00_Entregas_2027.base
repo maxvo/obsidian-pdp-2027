@@ -1,0 +1,126 @@
+filters:
+  and:
+    - file.inFolder("040_entrega")
+    - file.ext == "md"
+formulas:
+  status_label: if(status == "done", "✅ Concluído", if(status == "in-progress", "🔄 Em andamento", if(status == "dropped", "⛔ Cancelado", "📋 Backlog")))
+  dias_restantes: if(dueDate && status != "done" && status != "dropped", (date(dueDate) - today()).days.round(0), "")
+properties:
+  note.pilar:
+    displayName: Pilar
+  note.trilha:
+    displayName: Trilha
+  note.resultado:
+    displayName: Resultado-Chave
+  note.tipo:
+    displayName: Tipo
+  note.status:
+    displayName: Status
+  note.quarter:
+    displayName: Quarter
+  note.startDate:
+    displayName: Início
+  note.dueDate:
+    displayName: Prazo
+  formula.status_label:
+    displayName: Estado
+  formula.dias_restantes:
+    displayName: Dias p/ Prazo
+views:
+  - type: kanban
+    name: Kanban por Status
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - backlog
+      - in-progress
+      - done
+      - dropped
+    order:
+      - file.name
+      - pilar
+      - tipo
+      - quarter
+      - dueDate
+    sort:
+      - property: dueDate
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Por Pilar
+    groupBy:
+      property: pilar
+      direction: ASC
+    order:
+      - file.name
+      - resultado
+      - tipo
+      - formula.status_label
+      - quarter
+      - startDate
+      - dueDate
+      - formula.dias_restantes
+    sort:
+      - property: startDate
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Por Trimestre
+    groupBy:
+      property: quarter
+      direction: ASC
+    groupOrder:
+      - Q1
+      - Q2
+      - Q3
+      - Q4
+      - 
+    order:
+      - file.name
+      - pilar
+      - tipo
+      - formula.status_label
+      - startDate
+      - dueDate
+    sort:
+      - property: startDate
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Estudos vs Entregas
+    groupBy:
+      property: tipo
+      direction: ASC
+    order:
+      - file.name
+      - pilar
+      - trilha
+      - formula.status_label
+      - quarter
+      - dueDate
+    sort:
+      - property: startDate
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Em Andamento
+    filters:
+      and:
+        - status == "in-progress"
+    order:
+      - file.name
+      - pilar
+      - tipo
+      - quarter
+      - dueDate
+      - formula.dias_restantes
+    sort:
+      - property: dueDate
+        direction: ASC
+      - property: file.name
+        direction: ASC
