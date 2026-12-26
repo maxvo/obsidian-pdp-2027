@@ -4,10 +4,11 @@ trilha: Advanced Analytics
 resultado:
   - "[[Concluir trilha ponta a ponta de experimentação, inferência causal e personalização (4 estudos)]]"
 tipo: estudo
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q4
+startDate: 2027-10-25
+dueDate: 2027-12-05
 tags:
   - pdp-2027
   - entrega

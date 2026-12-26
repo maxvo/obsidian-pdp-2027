@@ -11,7 +11,7 @@ tags:
 >
 > Cada nota conecta-se ao seu nível superior por wikilink para manter o **Graph View** limpo e hierárquico, enquanto os painéis em **Obsidian Bases** consolidam progresso, status e prazos automaticamente.
 >
-> 🗺️ **Mapa visual completo:** [[00_Visao_Geral_PDP_2027.canvas|Abrir Visão Geral em Canvas]]
+> 🗺️ **Mapas visuais:** [[00_Visao_Geral_PDP_2027.canvas|Visão Geral (Hierarquia)]] · [[00_Roadmap_Gantt_2027.canvas|Roadmap Gantt 2027]] · `exports/roadmap_2027.html` *(standalone)*
 > 🎨 **Cores no Canvas:** Foco (Índigo) · Objetivo (Azul) · KR (Âmbar) · Entrega (Esmeralda) · Estudo (Violeta) · Certificação (Pink) · *No Graph View, apenas a Raiz (Âmbar) e os Focos (Índigo) ficam destacados.*
 
 ## Áreas de Foco 2027

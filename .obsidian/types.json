@@ -10,6 +10,7 @@
     "objetivo": "multitext",
     "resultado": "multitext",
     "tipo": "text",
+    "prioridade": "text",
     "status": "text",
     "quarter": "text",
     "startDate": "date",

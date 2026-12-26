@@ -4,6 +4,7 @@ filters:
     - file.ext == "md"
 formulas:
   status_label: if(status == "done", "✅ Concluído", if(status == "in-progress", "🔄 Em andamento", if(status == "dropped", "⛔ Cancelado", "📋 Backlog")))
+  prioridade_label: if(prioridade == "P0", "🔥 P0", if(prioridade == "P1", "⭐ P1", if(prioridade == "renuncia", "⏸️ Renúncia", "—")))
   dias_restantes: if(dueDate && status != "done" && status != "dropped", (date(dueDate) - today()).days.round(0), "")
 properties:
   note.pilar:
@@ -14,6 +15,8 @@ properties:
     displayName: Resultado-Chave
   note.tipo:
     displayName: Tipo
+  note.prioridade:
+    displayName: Prioridade
   note.status:
     displayName: Status
   note.quarter:
@@ -24,11 +27,37 @@ properties:
     displayName: Prazo
   formula.status_label:
     displayName: Estado
+  formula.prioridade_label:
+    displayName: Prioridade
   formula.dias_restantes:
     displayName: Dias p/ Prazo
 views:
+  - type: table
+    name: Cronograma de Estudos (P0)
+    filters:
+      and:
+        - or:
+            - tipo == "estudo"
+            - tipo == "certificacao"
+        - prioridade == "P0"
+    order:
+      - file.name
+      - pilar
+      - trilha
+      - quarter
+      - startDate
+      - dueDate
+      - formula.status_label
+    sort:
+      - property: startDate
+        direction: ASC
+      - property: file.name
+        direction: ASC
   - type: kanban
     name: Kanban por Status
+    filters:
+      not:
+        - prioridade == "renuncia"
     groupBy:
       property: status
       direction: ASC
@@ -42,9 +71,10 @@ views:
       - pilar
       - tipo
       - quarter
+      - startDate
       - dueDate
     sort:
-      - property: dueDate
+      - property: startDate
         direction: ASC
       - property: file.name
         direction: ASC
@@ -57,6 +87,7 @@ views:
       - file.name
       - resultado
       - tipo
+      - formula.prioridade_label
       - formula.status_label
       - quarter
       - startDate
@@ -69,6 +100,9 @@ views:
         direction: ASC
   - type: table
     name: Por Trimestre
+    filters:
+      not:
+        - prioridade == "renuncia"
     groupBy:
       property: quarter
       direction: ASC
@@ -82,6 +116,7 @@ views:
       - file.name
       - pilar
       - tipo
+      - formula.prioridade_label
       - formula.status_label
       - startDate
       - dueDate
@@ -99,11 +134,31 @@ views:
       - file.name
       - pilar
       - trilha
+      - formula.prioridade_label
       - formula.status_label
       - quarter
+      - startDate
       - dueDate
     sort:
       - property: startDate
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Renúncias
+    filters:
+      and:
+        - prioridade == "renuncia"
+    groupBy:
+      property: pilar
+      direction: ASC
+    order:
+      - file.name
+      - trilha
+      - tipo
+      - formula.status_label
+    sort:
+      - property: trilha
         direction: ASC
       - property: file.name
         direction: ASC

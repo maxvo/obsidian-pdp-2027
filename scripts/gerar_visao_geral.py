@@ -193,13 +193,26 @@ def build_canvas() -> dict:
                 for ent in res_ents:
                     ent_id = make_id(f"node:entrega:{ent['basename']}")
                     tipo = ent["fm"].get("tipo") or "entrega"
+                    prioridade = ent["fm"].get("prioridade") or ""
                     icon, ent_color = TIPO_STYLE.get(tipo, ("🎯", PALETTE["entrega"]))
                     status = ent["fm"].get("status") or "backlog"
                     status_str = STATUS_BADGE.get(status, status)
                     quarter = ent["fm"].get("quarter")
-                    meta_line = f"{icon} `{tipo}` · {status_str}"
-                    if quarter:
-                        meta_line += f" · **{quarter}**"
+                    start_dt = ent["fm"].get("startDate")
+                    due_dt = ent["fm"].get("dueDate")
+
+                    if prioridade == "renuncia":
+                        ent_color = PALETTE["group"]
+                        meta_line = f"⏸️ `renúncia` · {icon} `{tipo}` · {status_str}"
+                    else:
+                        meta_line = f"{icon} `{tipo}`"
+                        if prioridade:
+                            meta_line += f" · **{prioridade}**"
+                        meta_line += f" · {status_str}"
+                        if quarter:
+                            meta_line += f" · **{quarter}**"
+                        if start_dt and due_dt:
+                            meta_line += f" ({start_dt[5:]}→{due_dt[5:]})"
 
                     ent_entries.append({
                         "id": ent_id,

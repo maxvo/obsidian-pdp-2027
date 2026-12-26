@@ -4,6 +4,7 @@ trilha: ""
 resultado:
   - "[[]]"
 tipo: entrega
+prioridade:
 status: backlog
 quarter:
 startDate:

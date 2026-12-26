@@ -4,6 +4,7 @@ trilha: Generative AI
 resultado:
   - "[[Concluir 3 estudos de GenAI em produção e consolidar 1 checklist completo de governança]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

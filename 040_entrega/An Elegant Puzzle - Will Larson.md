@@ -4,6 +4,7 @@ trilha: Team Leadership
 resultado:
   - "[[Concluir 3 livros de segurança psicológica, gestão de engenharia e topologia de times]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

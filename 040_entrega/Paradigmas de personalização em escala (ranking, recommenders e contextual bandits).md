@@ -4,6 +4,7 @@ trilha: Advanced Analytics
 resultado:
   - "[[Concluir trilha ponta a ponta de experimentação, inferência causal e personalização (4 estudos)]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

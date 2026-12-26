@@ -4,10 +4,11 @@ trilha: Databricks
 resultado:
   - "[[Concluir 3 trilhas técnicas de Databricks e obter 1 certificação oficial ML Associate]]"
 tipo: estudo
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q3
+startDate: 2027-07-05
+dueDate: 2027-08-01
 tags:
   - pdp-2027
   - entrega

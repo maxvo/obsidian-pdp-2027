@@ -4,6 +4,7 @@ trilha: Negócio e Produto
 resultado:
   - "[[Concluir 2 livros referência em liderança de produto digital e cultura de experimentação em negócios]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDP 2027 — Roadmap Gantt Interativo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162033;
+      --border: #334155;
+      --grid: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --foco: #6366f1;
+      --estudo: #8b5cf6;
+      --certificacao: #ec4899;
+      --entrega: #10b981;
+      --milestone: #f59e0b;
+      --today: #ef4444;
+      --renuncia: #64748b;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --grid: rgba(100, 116, 139, 0.16);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .title-block p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button.btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    button.btn:hover {
+      border-color: var(--foco);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi .val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .kpi .sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .controls select, .controls input[type="search"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .controls input[type="search"] { min-width: 220px; flex: 1; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-left: auto;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .gantt-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      position: relative;
+    }
+    .gantt-grid {
+      min-width: 1120px;
+    }
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      border-bottom: 1px solid var(--grid);
+    }
+    .gantt-row.header-q {
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .gantt-row.header-m {
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 0.78rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cell-left {
+      padding: 9px 14px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      left: 0;
+      background: inherit;
+      z-index: 3;
+    }
+    .gantt-row.item-row {
+      background: var(--surface);
+      transition: background .12s;
+    }
+    .gantt-row.item-row:hover {
+      background: var(--surface-2);
+    }
+    .gantt-row.group-row {
+      background: rgba(99, 102, 241, 0.12);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    [data-theme="light"] .gantt-row.group-row {
+      background: rgba(99, 102, 241, 0.09);
+    }
+    .group-row .cell-left {
+      background: transparent;
+    }
+    .timeline-cols {
+      position: relative;
+      display: flex;
+      width: 100%;
+    }
+    .q-col, .m-col {
+      text-align: center;
+      padding: 6px 2px;
+      border-right: 1px solid var(--grid);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-col.july {
+      color: var(--milestone);
+      font-weight: 700;
+    }
+    .timeline-track {
+      position: relative;
+      height: 40px;
+      background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
+      background-size: calc(100% / 12) 100%;
+    }
+    .anchor-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(245, 158, 11, 0.45);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .today-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--today);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .bar {
+      position: absolute;
+      top: 6px;
+      height: 28px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform .1s, filter .1s;
+    }
+    .bar:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+    .bar.done { opacity: 0.72; }
+    .item-title {
+      font-size: 0.84rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .badge.p0 { border-color: var(--milestone); color: var(--milestone); }
+    .badge.renuncia { border-color: var(--renuncia); color: var(--renuncia); }
+    .tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      max-width: 340px;
+      box-shadow: var(--shadow);
+      font-size: 0.8rem;
+      display: none;
+    }
+    .tooltip .tt-title { font-weight: 700; margin-bottom: 4px; font-size: 0.86rem; }
+    .tooltip .tt-meta { color: var(--text-muted); margin-bottom: 4px; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(480px, 94vw);
+      background: var(--surface);
+      height: 100%;
+      padding: 22px;
+      overflow-y: auto;
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .drawer h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    .drawer .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 0.85rem; margin: 14px 0; }
+    .drawer .kv .k { color: var(--text-muted); }
+    .drawer ul { padding-left: 18px; font-size: 0.86rem; }
+    .extra-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .extra-section h3 { margin: 0 0 10px; font-size: 1rem; }
+    table.extra {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    table.extra th, table.extra td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--grid);
+    }
+    table.extra th { color: var(--text-muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .empty-msg {
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      :root, [data-theme="dark"] {
+        --bg: #ffffff; --surface: #ffffff; --surface-2: #f8fafc;
+        --border: #cbd5e1; --text: #0f172a; --text-muted: #475569;
+      }
+      .header-actions, .controls { display: none !important; }
+      .wrap { padding: 0; max-width: none; }
+      .gantt-shell { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-block">
+        <h1>PDP 2027 — Roadmap Gantt</h1>
+        <p id="subtitle">ML Engineering Manager · Daily Banking</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="toggleExtra">Mostrar sem data / renúncias</button>
+        <button class="btn" id="toggleTheme">Alternar Tema</button>
+        <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="controls">
+      <select id="filterPilar"><option value="">Todos os Pilares</option></select>
+      <select id="filterTipo">
+        <option value="">Todos os Tipos</option>
+        <option value="estudo">📚 Estudos</option>
+        <option value="certificacao">🏅 Certificações</option>
+        <option value="entrega">🎯 Entregas</option>
+      </select>
+      <select id="filterStatus">
+        <option value="">Todos os Status</option>
+        <option value="backlog">📋 Backlog</option>
+        <option value="in-progress">🔄 Em andamento</option>
+        <option value="done">✅ Concluído</option>
+      </select>
+      <input type="search" id="searchBox" placeholder="Buscar por título, trilha ou KR..." />
+      <div class="legend">
+        <span><i class="dot" style="background:var(--estudo)"></i>Estudo</span>
+        <span><i class="dot" style="background:var(--certificacao)"></i>Certificação</span>
+        <span><i class="dot" style="background:var(--entrega)"></i>Entrega</span>
+        <span><i class="dot" style="background:var(--milestone)"></i>Jul/27 Databricks</span>
+      </div>
+    </section>
+
+    <div class="gantt-shell">
+      <div class="gantt-grid" id="gantt"></div>
+    </div>
+
+    <div id="extraContainer" style="display:none"></div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer" id="drawer"></div>
+  </div>
+
+  <script>
+    const DATA = {"year": 2027, "generatedAt": "2026-12-26 19:53", "focos": [{"basename": "010.1_Ser referência na liderança e desenvolvimento de pessoas", "codigo": "F1", "pilar": "Liderança e Pessoas", "display": "Ser referência na liderança e desenvolvimento de pessoas"}, {"basename": "010.2_Ser referência técnica em Engenharia de ML, Software e Plataformas", "codigo": "F2", "pilar": "Engenharia de ML, Software e Plataformas", "display": "Ser referência técnica em Engenharia de ML, Software e Plataformas"}, {"basename": "010.3_Aprofundar fluência técnica em Ciência de Dados e Experimentação", "codigo": "F3", "pilar": "Ciência de Dados e Experimentação", "display": "Aprofundar fluência técnica em Ciência de Dados e Experimentação"}, {"basename": "010.4_Fortalecer relacionamento, visão de negócio e produto", "codigo": "F4", "pilar": "Negócio, Produto e Relacionamento", "display": "Fortalecer relacionamento, visão de negócio e produto"}], "entregas": [{"name": "Agentic Evals em escala e Production Monitoring", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Generative AI", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 3 estudos de GenAI em produção e consolidar 1 checklist completo de governança", "kr": "KR 2.4.1", "objetivo": "Aprofundar domínio em Engenharia de GenAI em produção, governança de risco e arquiteturas híbridas", "summary": "Aprofundar padrões práticos de avaliação e observabilidade de sistemas agênticos e GenAI em produção: construção de golden datasets, calibração de LLM-as-a-Judge frente a especialistas humanos, avaliação de trajetórias de tool-use e monitoramento contínuo de qualidade e drift.", "checklist": []}, {"name": "Alinhamento documentado de expectativas e critérios de evolução", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Manter 100% do time com PDI ativo e clareza de expectativas nos 4 trimestres", "kr": "KR 1.2.2", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "", "checklist": [{"done": false, "text": "Expectativas de papel, senioridade e critérios de impacto comunicados de forma transparente a 100% do time"}, {"done": false, "text": "Acordos claros de colaboração, autonomia e qualidade construídos em conjunto"}, {"done": false, "text": "Revisão de alinhamento realizada a cada ciclo trimestral"}]}, {"name": "An Elegant Puzzle - Will Larson", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 3 livros de segurança psicológica, gestão de engenharia e topologia de times", "kr": "KR 1.2.1", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "Absorver padrões práticos de engenharia de gestão: dimensionamento de times, trilhas de carreira, condução de migrações técnicas complexas e criação de sistemas operacionais sustentáveis.", "checklist": []}, {"name": "An Introduction to Statistical Learning with Python (ISLP)", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q3", "startDate": "2027-08-02", "dueDate": "2027-09-26", "days": 56, "resultado": "Concluir 2 livros de ML clássico e tabular e realizar 3+ sessões de análise de modelos em produção", "kr": "KR 3.1.1", "objetivo": "Construir fluência profunda em Machine Learning clássico e avaliação de modelos em produção", "summary": "Construir intuição estatística sólida em aprendizado supervisionado clássico (capítulos centrais): regressão linear e logística, trade-off viés-variância, validação cruzada, regularização (Ridge/Lasso), árvores de decisão, bagging, Random Forests e boosting.", "checklist": []}, {"name": "Arquitetura Databricks AI Search e Unity Gateway", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Generative AI", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 3 estudos de GenAI em produção e consolidar 1 checklist completo de governança", "kr": "KR 2.4.1", "objetivo": "Aprofundar domínio em Engenharia de GenAI em produção, governança de risco e arquiteturas híbridas", "summary": "Entender padrões arquiteturais de recuperação semântica (AI Search / Vector Search) e camada centralizada de governança de modelos (Unity Gateway): roteamento multi-modelo, guardrails de PII, rate limiting, controle de custos e trilhas de auditoria.", "checklist": []}, {"name": "Business reviews trimestrais do ecossistema em linguagem de valor", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Conduzir 4 business reviews trimestrais em linguagem de valor e mapear 3+ oportunidades de negócio", "kr": "KR 4.1.2", "objetivo": "Construir relacionamento ativo, cadência e influência junto às áreas de negócio e produto", "summary": "Transformar a percepção das áreas de negócio e produto sobre o time: sair de uma visão de \"área técnica executora de demandas\" para a de parceiro estratégico de negócio, cuja contribuição é compreendida em termos de impacto no cliente, agilidade de personalização, adoção da plataforma e decisões conscientes de priorização.", "checklist": [{"done": false, "text": "4 sessões trimestrais conduzidas (T1, T2, T3 e T4) com participação ativa dos principais stakeholders de negócio e produto"}, {"done": false, "text": "Material executivo conciso (1–5 slides ou one-pager) arquivado por trimestre com foco em outcomes, não lista de tarefas técnicas"}, {"done": false, "text": "Pelo menos 1 decisão relevante de priorização ou trade-off alinhada explicitamente com negócio em cada ciclo"}, {"done": false, "text": "Feedback positivo explícito dos stakeholders sobre clareza, previsibilidade e alinhamento da parceria"}]}, {"name": "Cadência recorrente de agendas de descoberta e alinhamento com áreas de negócio", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Mapear 100% dos stakeholders-chave e realizar 24+ conversas estruturadas com negócio e produto", "kr": "KR 4.1.1", "objetivo": "Construir relacionamento ativo, cadência e influência junto às áreas de negócio e produto", "summary": "", "checklist": [{"done": false, "text": "Cadência recorrente de conversas fora de agendas puramente técnicas (foco em ouvir contexto, prioridades do trimestre, dores de cliente e visão de produto)"}, {"done": false, "text": "Roteiro leve de perguntas abertas para gerar conversas de alto valor sem parecer status report"}, {"done": false, "text": "Registro sintético de aprendizados e oportunidades levantadas ao longo do ano (meta: ≥ 24 conversas)"}]}, {"name": "Causal Inference in Python - Matheus Facure", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir trilha ponta a ponta de experimentação, inferência causal e personalização (4 estudos)", "kr": "KR 3.2.1", "objetivo": "Dominar experimentação online, inferência causal e paradigmas de personalização para o Decision Engine", "summary": "Aprofundar inferência causal aplicada ao contexto financeiro/bancário: diferenças entre correlação e causalidade, métodos quase-experimentais quando A/B não é viável, efeitos heterogêneos de tratamento (CATE) e uplift modeling (identificar quem realmente muda de comportamento devido a uma oferta/regra de personalização).", "checklist": []}, {"name": "Certificação Databricks Certified Machine Learning Associate", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Databricks", "tipo": "certificacao", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 3 trilhas técnicas de Databricks e obter 1 certificação oficial ML Associate", "kr": "KR 2.1.1", "objetivo": "Dominar o ecossistema Databricks para avaliar trade-offs frente à infraestrutura atual", "summary": "", "checklist": [{"done": false, "text": "Revisão completa do guia oficial do exame"}, {"done": false, "text": "Simulados realizados com margem confortável de aprovação"}, {"done": false, "text": "Exame oficial concluído e certificação emitida"}]}, {"name": "Checklist gerencial de governança e prontidão de GenAI em produção", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Generative AI", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 3 estudos de GenAI em produção e consolidar 1 checklist completo de governança", "kr": "KR 2.4.1", "objetivo": "Aprofundar domínio em Engenharia de GenAI em produção, governança de risco e arquiteturas híbridas", "summary": "", "checklist": [{"done": false, "text": "Checklist consolidado cobrindo 100% dos critérios críticos: avaliação (evals), observabilidade, segurança (OWASP), risco/MRM, privacidade (PII), auditoria e fallbacks determinísticos"}, {"done": false, "text": "Critérios práticos utilizáveis para revisar propostas técnicas de GenAI no time e com stakeholders"}]}, {"name": "Ciclo de avaliação e feedback formal em sistema - T1", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Executar 4 ciclos trimestrais de avaliação com feedback formal em sistema", "kr": "KR 1.1.2", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "", "checklist": [{"done": false, "text": "Conversas trimestrais de avaliação realizadas com 100% do time"}, {"done": false, "text": "Feedbacks formais estruturados (SBI) lançados no sistema para 100% do time"}, {"done": false, "text": "Revisão e atualização dos PDIs individuais concluída no ciclo"}]}, {"name": "Ciclo de avaliação e feedback formal em sistema - T2", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Executar 4 ciclos trimestrais de avaliação com feedback formal em sistema", "kr": "KR 1.1.2", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "", "checklist": [{"done": false, "text": "Conversas trimestrais de avaliação realizadas com 100% do time"}, {"done": false, "text": "Feedbacks formais estruturados (SBI) lançados no sistema para 100% do time"}, {"done": false, "text": "Revisão e atualização dos PDIs individuais concluída no ciclo"}]}, {"name": "Ciclo de avaliação e feedback formal em sistema - T3", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Executar 4 ciclos trimestrais de avaliação com feedback formal em sistema", "kr": "KR 1.1.2", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "", "checklist": [{"done": false, "text": "Conversas trimestrais de avaliação realizadas com 100% do time"}, {"done": false, "text": "Feedbacks formais estruturados (SBI) lançados no sistema para 100% do time"}, {"done": false, "text": "Revisão e atualização dos PDIs individuais concluída no ciclo"}]}, {"name": "Ciclo de avaliação e feedback formal em sistema - T4", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Executar 4 ciclos trimestrais de avaliação com feedback formal em sistema", "kr": "KR 1.1.2", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "", "checklist": [{"done": false, "text": "Conversas trimestrais de avaliação realizadas com 100% do time"}, {"done": false, "text": "Feedbacks formais estruturados (SBI) lançados no sistema para 100% do time"}, {"done": false, "text": "Fechamento anual dos PDIs individuais e preparação de 2028"}]}, {"name": "Construção colaborativa de PDIs individuais do time", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Manter 100% do time com PDI ativo e clareza de expectativas nos 4 trimestres", "kr": "KR 1.2.2", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "", "checklist": [{"done": false, "text": "Modelo claro de PDI compartilhado com o time (usando este próprio PDP como exemplo prático)"}, {"done": false, "text": "100% do time com PDI individual definido com objetivos e próximos passos concretos"}, {"done": false, "text": "Revisão periódica dos PDIs integrada aos ciclos trimestrais"}]}, {"name": "Databricks - Fundamentals, Unity Catalog, Lakeflow e Bundles", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Databricks", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q2", "startDate": "2027-04-12", "dueDate": "2027-05-09", "days": 28, "resultado": "Concluir 3 trilhas técnicas de Databricks e obter 1 certificação oficial ML Associate", "kr": "KR 2.1.1", "objetivo": "Dominar o ecossistema Databricks para avaliar trade-offs frente à infraestrutura atual", "summary": "Dominar a camada de plataforma e governança do Databricks (namespace em 3 níveis no Unity Catalog, linhagem cross-asset, controle de acesso fino, Lakeflow Jobs/Pipelines e Declarative Automation Bundles para CI/CD).", "checklist": []}, {"name": "Databricks Fundamentals Accreditation", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Databricks", "tipo": "certificacao", "prioridade": "P0", "status": "backlog", "quarter": "Q2", "startDate": "2027-05-10", "dueDate": "2027-05-16", "days": 7, "resultado": "Concluir 3 trilhas técnicas de Databricks e obter 1 certificação oficial ML Associate", "kr": "KR 2.1.1", "objetivo": "Dominar o ecossistema Databricks para avaliar trade-offs frente à infraestrutura atual", "summary": "", "checklist": [{"done": false, "text": "Revisão rápida dos conceitos centrais da plataforma Databricks Lakehouse (Delta Lake, governança Unity Catalog e arquitetura)"}, {"done": false, "text": "Avaliação oficial na Databricks Academy concluída com aprovação (badge emitido)"}]}, {"name": "Databricks ML Stack - Feature Store UC, MLflow, Data Profiling e Model Serving", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Databricks", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q2", "startDate": "2027-05-17", "dueDate": "2027-07-04", "days": 49, "resultado": "Concluir 3 trilhas técnicas de Databricks e obter 1 certificação oficial ML Associate", "kr": "KR 2.1.1", "objetivo": "Dominar o ecossistema Databricks para avaliar trade-offs frente à infraestrutura atual", "summary": "Entender profundamente os componentes nativos de ML do Databricks (Feature Engineering em Unity Catalog com paridade online/offline, MLflow Tracking/Registry/Evaluation, Data Profiling para drift e Model Serving de baixa latência).", "checklist": []}, {"name": "Databricks Well-Architected Framework e FinOps", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Databricks", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q3", "startDate": "2027-07-05", "dueDate": "2027-08-01", "days": 28, "resultado": "Concluir 3 trilhas técnicas de Databricks e obter 1 certificação oficial ML Associate", "kr": "KR 2.1.1", "objetivo": "Dominar o ecossistema Databricks para avaliar trade-offs frente à infraestrutura atual", "summary": "Estudar os pilares de Cost Optimization e Operational Excellence do Databricks Well-Architected Framework: precificação em DBU, Photon, compute Serverless vs. Classic, cluster policies e auditoria de custos via System Tables (`system.billing.usage`).", "checklist": []}, {"name": "Definição de SLIs, SLOs e Error Budgets dos serviços críticos", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Eng. Software e SRE", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Garantir 100% dos serviços críticos com SLIs-SLOs, postmortems blameless e modelo de capacidade", "kr": "KR 2.2.2", "objetivo": "Elevar o repertório em Engenharia de Software e consolidar cultura de SRE no ecossistema", "summary": "", "checklist": [{"done": false, "text": "Inventário dos serviços críticos do Decision Engine e da ML Platform validado com o time"}, {"done": false, "text": "SLIs, SLOs e políticas de Error Budget acordados entre engenharia e stakeholders de negócio"}, {"done": false, "text": "Rotina recorrente de acompanhamento dos SLOs nos rituais de gestão do time"}]}, {"name": "Designing Data-Intensive Applications - Martin Kleppmann", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Eng. Software e SRE", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 2 livros de referência em Sistemas Distribuídos e SRE com síntese de trade-offs", "kr": "KR 2.2.1", "objetivo": "Elevar o repertório em Engenharia de Software e consolidar cultura de SRE no ecossistema", "summary": "Aprofundar fundamentos de confiabilidade, escalabilidade, manutenibilidade, storage engines, replicação, particionamento, consistência e processamento batch/streaming para fortalecer o julgamento arquitetural em sistemas de dados e ML de alta escala.", "checklist": []}, {"name": "Empowered - Marty Cagan", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 2 livros referência em liderança de produto digital e cultura de experimentação em negócios", "kr": "KR 4.2.1", "objetivo": "Aprofundar domínio operacional de produto digital e dos indicadores de negócio de Daily Banking", "summary": "Aprofundar o papel da liderança de engenharia na construção de times empoderados orientados a problemas de negócio (outcomes vs. outputs), fortalecendo a parceria estratégica entre Engineering Managers, Product Managers e áreas de negócio.", "checklist": []}, {"name": "Estudo de arquiteturas híbridas - GenAI na autoria vs ML clássico e Go no scoring", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Generative AI", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 1 estudo arquitetural avaliando 3+ cenários híbridos e mapa de trade-offs", "kr": "KR 2.4.2", "objetivo": "Aprofundar domínio em Engenharia de GenAI em produção, governança de risco e arquiteturas híbridas", "summary": "Avaliar pelo menos 3 cenários/padrões de integração entre GenAI e ML clássico/serviços determinísticos em personalização: onde LLMs agregam valor (autoria assistida de regras, explicabilidade, self-service de negócio) versus onde Go e modelos clássicos são mandatórios (hot path de milissegundos, custo por inferência e determinismo).", "checklist": []}, {"name": "Estudo de cases e alavancas de negócio da personalização no Decision Engine (3+ cases)", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Mapear 100% dos indicadores das 3 verticais de Daily Banking e validar 3+ cases de impacto", "kr": "KR 4.2.2", "objetivo": "Aprofundar domínio operacional de produto digital e dos indicadores de negócio de Daily Banking", "summary": "", "checklist": [{"done": false, "text": "Pelo menos 3 cases reais de personalização no Decision Engine analisados ponta a ponta (problema de negócio, regra/modelo aplicado, jornada impactada e resultado mensurado)"}, {"done": false, "text": "Leitura de impacto validada diretamente em conjunto com as áreas de negócio parceiras"}, {"done": false, "text": "Aprendizados documentados para orientar novas regras, experimentos e evolução do produto"}]}, {"name": "Experimentation Works - Stefan Thomke", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 2 livros referência em liderança de produto digital e cultura de experimentação em negócios", "kr": "KR 4.2.1", "objetivo": "Aprofundar domínio operacional de produto digital e dos indicadores de negócio de Daily Banking", "summary": "Aprender a construir narrativa executiva e cultura organizacional de experimentação orientada a negócios — traduzindo resultados de testes, hipóteses e dados em decisões estratégicas de produto junto a stakeholders não técnicos.", "checklist": []}, {"name": "Framework de ponte entre métricas offline e valor de negócio (Model Valuation)", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Consolidar 1 framework gerencial de Model Valuation para 100% das famílias de modelos", "kr": "KR 3.1.2", "objetivo": "Construir fluência profunda em Machine Learning clássico e avaliação de modelos em produção", "summary": "", "checklist": [{"done": false, "text": "Mapeamento estruturado conectando métricas offline (AUC, PR-AUC, calibração, RMSE, drift) a indicadores financeiros e de produto do negócio"}, {"done": false, "text": "Critérios objetivos de saúde, degradação e retreinamento/descontinuação aplicáveis a 100% das famílias de modelos do ecossistema"}, {"done": false, "text": "Linguagem clara para alinhamento entre engenharia de ML, ciência de dados e stakeholders de negócio"}]}, {"name": "Frentes técnicas estratégicas conduzidas com autonomia pelo time", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Sustentar 2 rituais de time (12+ sessões) e 2+ frentes estratégicas autônomas", "kr": "KR 1.2.3", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "", "checklist": [{"done": false, "text": "Pelo menos 2 frentes técnicas estratégicas (ex.: evolução do Decision Engine e preparação da plataforma Databricks) conduzidas com liderança técnica do próprio time"}, {"done": false, "text": "Papel do gestor calibrado como facilitador, patrocinador e removedor de bloqueios — não gargalo técnico"}, {"done": false, "text": "Decisões e marcos acompanhados via RFCs e check-ins de alinhamento"}]}, {"name": "Fundamentos estatísticos de testes de hipótese e A-B (poder, SRM, CUPED)", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q4", "startDate": "2027-09-27", "dueDate": "2027-10-24", "days": 28, "resultado": "Concluir trilha ponta a ponta de experimentação, inferência causal e personalização (4 estudos)", "kr": "KR 3.2.1", "objetivo": "Dominar experimentação online, inferência causal e paradigmas de personalização para o Decision Engine", "summary": "Construir a base estatística essencial para interpretar experimentos com segurança (usando como apoio capítulos-chave de Statistical Methods in Online A/B Testing — Georgi Georgiev ou Practical Statistics for Data Scientists): p-valor, intervalos de confiança, erros Tipo I e Tipo II, cálculo de poder e tamanho amostral, múltiplas comparações, testes sequenciais e redução de variância (CUPED).", "checklist": []}, {"name": "Glad We Met - Steven G. Rogelberg", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q1", "startDate": "2027-02-01", "dueDate": "2027-02-21", "days": 21, "resultado": "Concluir 3 livros táticos de escuta reflexiva, 1-1s e feedback", "kr": "KR 1.1.1", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "Aprender a ciência e as práticas de condução de reuniões 1:1 eficazes: co-criação de pauta, protagonismo do liderado, adaptação a diferentes perfis e acompanhamento consistente entre sessões.", "checklist": []}, {"name": "Guia gerencial de experimentação online e impacto incremental para personalização", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Estruturar 1 guia gerencial de experimentação e impacto incremental para o Decision Engine", "kr": "KR 3.2.2", "objetivo": "Dominar experimentação online, inferência causal e paradigmas de personalização para o Decision Engine", "summary": "", "checklist": [{"done": false, "text": "Checklist prático de validação para novas iniciativas de personalização no Decision Engine (hipótese, OEC, guardrails, tamanho amostral, duração e validação de SRM)"}, {"done": false, "text": "Critérios claros de quando usar teste A/B clássico vs. análise de uplift / inferência causal"}, {"done": false, "text": "Referência compartilhável para alinhar expectativas de mensuração entre engenharia, ciência de dados e áreas de negócio"}]}, {"name": "Listening Well - William R. Miller", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q1", "startDate": "2027-01-04", "dueDate": "2027-01-31", "days": 28, "resultado": "Concluir 3 livros táticos de escuta reflexiva, 1-1s e feedback", "kr": "KR 1.1.1", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "Dominar a mecânica prática de escuta reflexiva (reflexões simples e complexas, redução do reflexo de corrigir/julgar) para elevar a profundidade das conversas de 1:1 e mentoria.", "checklist": []}, {"name": "Machine Learning for Tabular Data - Mark Ryan e Luca Massaron", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 2 livros de ML clássico e tabular e realizar 3+ sessões de análise de modelos em produção", "kr": "KR 3.1.1", "objetivo": "Construir fluência profunda em Machine Learning clássico e avaliação de modelos em produção", "summary": "Dominar práticas modernas de ML clássico em dados tabulares de negócio (dados estruturados/SQL): pipelines reais, tratamento de missingness e alta cardinalidade, feature engineering tabular, GBDTs modernos (XGBoost, LightGBM, CatBoost), calibração de probabilidades e classes desbalanceadas em contexto bancário.", "checklist": []}, {"name": "Mapa de indicadores e jornadas das 3 verticais de Daily Banking (Contas, Cartões e Pagamentos)", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Mapear 100% dos indicadores das 3 verticais de Daily Banking e validar 3+ cases de impacto", "kr": "KR 4.2.2", "objetivo": "Aprofundar domínio operacional de produto digital e dos indicadores de negócio de Daily Banking", "summary": "", "checklist": [{"done": false, "text": "Principais jornadas de cliente, funis e indicadores-chave (engajamento, ativação, conversão, retenção, margem/receita) mapeados para Contas, Cartões e Pagamentos"}, {"done": false, "text": "Entendimento claro de como alterações de personalização e regras no Decision Engine sensibilizam esses indicadores"}, {"done": false, "text": "Material de referência vivo utilizado para embasar conversas com negócio e revisões do time"}]}, {"name": "Mapa de possibilidades e trade-offs de arquiteturas híbridas", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Generative AI", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 1 estudo arquitetural avaliando 3+ cenários híbridos e mapa de trade-offs", "kr": "KR 2.4.2", "objetivo": "Aprofundar domínio em Engenharia de GenAI em produção, governança de risco e arquiteturas híbridas", "summary": "", "checklist": [{"done": false, "text": "Síntese comparativa dos cenários estudados (valor para negócio, latência, custo operacional, governança/MRM e maturidade necessária)"}, {"done": false, "text": "Critérios objetivos de decisão para futuras evoluções do ecossistema, sem compromisso prévio de implementação"}]}, {"name": "Mapa de stakeholders de negócio e produto (Daily Banking e áreas parceiras)", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Mapear 100% dos stakeholders-chave e realizar 24+ conversas estruturadas com negócio e produto", "kr": "KR 4.1.1", "objetivo": "Construir relacionamento ativo, cadência e influência junto às áreas de negócio e produto", "summary": "", "checklist": [{"done": false, "text": "Lista completa de stakeholders-chave (produto, negócios, áreas consumidoras do Decision Engine e da ML Platform) mapeada"}, {"done": false, "text": "Para cada área/papel: principais metas de negócio, dores atuais, dependências com o time e cadência ideal de contato"}, {"done": false, "text": "Mapa revisado ao menos semestralmente para refletir mudanças de contexto ou novas frentes"}]}, {"name": "Mapeamento de jornadas críticas (Golden Paths) da ML Platform e Decision Engine", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Engenharia de Plataforma", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Mapear 100% dos Golden Paths, instituir 2+ métricas DevEx-CSAT e revisar roadmap 4x ao ano", "kr": "KR 2.3.2", "objetivo": "Consolidar a disciplina de Engenharia de Plataforma (Plataforma como Produto)", "summary": "", "checklist": [{"done": false, "text": "Jornadas ponta a ponta dos principais usuários internos mapeadas (publicar/observar/avaliar modelos na ML Platform; criar/testar/publicar regras no Decision Engine)"}, {"done": false, "text": "Principais pontos de fricção, gargalos de onboarding e dependências manuais identificados"}, {"done": false, "text": "Prioridades de simplificação e self-service conectadas ao roadmap da plataforma"}]}, {"name": "Matriz comparativa de trade-offs - Infraestrutura atual vs Databricks", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Databricks", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Produzir 1 matriz comparativa de trade-offs cobrindo 100% dos pilares da ML Platform no Databricks", "kr": "KR 2.1.2", "objetivo": "Dominar o ecossistema Databricks para avaliar trade-offs frente à infraestrutura atual", "summary": "", "checklist": [{"done": false, "text": "Comparação estruturada cobrindo 100% dos pilares da ML Platform: Feature Store, Model Registry/Valuation, Observabilidade/Drift, Model Serving/Latência, Governança (Unity Catalog) e FinOps"}, {"done": false, "text": "Análise explícita de prós, contras, custos de migração, lock-in e riscos operacionais"}, {"done": false, "text": "Recomendação gerencial clara de cenário (adoção total, adoção parcial seletiva ou permanência na infra atual)"}]}, {"name": "Modelo de gestão de capacidade e redução de toil (Produto x SRE)", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Eng. Software e SRE", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Garantir 100% dos serviços críticos com SLIs-SLOs, postmortems blameless e modelo de capacidade", "kr": "KR 2.2.2", "objetivo": "Elevar o repertório em Engenharia de Software e consolidar cultura de SRE no ecossistema", "summary": "", "checklist": [{"done": false, "text": "Acordo explícito de alocação de capacidade entre entregas de produto, confiabilidade/SRE e redução de toil"}, {"done": false, "text": "Visibilidade gerencial do peso de trabalho operacional repetitivo (toil) ao longo dos trimestres"}, {"done": false, "text": "Alinhamento com liderança e stakeholders para proteger o orçamento de confiabilidade quando o Error Budget for consumido"}]}, {"name": "Métricas de Plataforma como Produto (adoção, self-service e CSAT interno)", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Engenharia de Plataforma", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Mapear 100% dos Golden Paths, instituir 2+ métricas DevEx-CSAT e revisar roadmap 4x ao ano", "kr": "KR 2.3.2", "objetivo": "Consolidar a disciplina de Engenharia de Plataforma (Plataforma como Produto)", "summary": "", "checklist": [{"done": false, "text": "Pelo menos 2 métricas contínuas definidas e acompanhadas (ex.: taxa de adoção/self-service, tempo de onboarding/lead time e pesquisa de satisfação CSAT/NPS dos usuários internos)"}, {"done": false, "text": "Coleta recorrente integrada à rotina trimestral de revisão da plataforma"}, {"done": false, "text": "Uso das métricas para priorizar evoluções e comunicar valor da plataforma para liderança e negócio"}]}, {"name": "Paradigmas de personalização em escala (ranking, recommenders e contextual bandits)", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir trilha ponta a ponta de experimentação, inferência causal e personalização (4 estudos)", "kr": "KR 3.2.1", "objetivo": "Dominar experimentação online, inferência causal e paradigmas de personalização para o Decision Engine", "summary": "Estudar arquiteturas modernas de personalização em larga escala: pipelines em dois estágios (retrieval + ranking), sistemas de recomendação e contextual bandits (trade-off exploração × explotação convivendo com regras de negócio no Decision Engine).", "checklist": []}, {"name": "Pesquisa e retrospectiva de feedback 360° ascendente", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Realizar 1 ciclo formal de feedback 360° ascendente com nota mínima 4,0", "kr": "KR 1.1.3", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "", "checklist": [{"done": false, "text": "Questionário estruturado (clareza de direcionamento, escuta ativa, qualidade dos feedbacks e suporte ao desenvolvimento)"}, {"done": false, "text": "Coleta com adesão ≥ 80% do time e pares"}, {"done": false, "text": "Síntese dos resultados, devolutiva transparente ao time e plano de ajustes para 2028"}]}, {"name": "Platform Engineering - Camille Fournier e Ian Nowland", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Engenharia de Plataforma", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 1 livro referência em Engenharia de Plataforma voltado a liderança técnica e produto", "kr": "KR 2.3.1", "objetivo": "Consolidar a disciplina de Engenharia de Plataforma (Plataforma como Produto)", "summary": "Dominar os fundamentos de Engenharia de Plataforma sob a lente de liderança técnica, produto e pessoas: plataforma como produto, Golden Paths, experiência de desenvolvedor (DevEx), modelo operacional, governança leve e mensuração de valor de plataforma interna.", "checklist": []}, {"name": "Playbook pessoal de 1-1s, escuta ativa e feedback SBI", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Executar 4 ciclos trimestrais de avaliação com feedback formal em sistema", "kr": "KR 1.1.2", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "", "checklist": [{"done": false, "text": "Estrutura padrão de pauta para 1:1s (curto prazo, carreira, bloqueios e troca mútua de feedback)"}, {"done": false, "text": "Guia prático de perguntas e reflexões de escuta ativa"}, {"done": false, "text": "Roteiro pessoal de preparação de feedbacks no modelo SBI (Situação–Comportamento–Impacto)"}, {"done": false, "text": "Cadência recorrente configurada na agenda para 100% do time"}]}, {"name": "Portfólio de oportunidades de negócio identificadas com stakeholders (3+ oportunidades)", "pilar": "Negócio, Produto e Relacionamento", "trilha": "Negócio e Produto", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Conduzir 4 business reviews trimestrais em linguagem de valor e mapear 3+ oportunidades de negócio", "kr": "KR 4.1.2", "objetivo": "Construir relacionamento ativo, cadência e influência junto às áreas de negócio e produto", "summary": "Deixar de apenas reagir a demandas que chegam prontas e passar a originar proativamente novas oportunidades de valor a partir da interseção entre as dores reais das áreas de negócio e as capacidades de ML, personalização e Decision Engine do time.", "checklist": [{"done": false, "text": "Pelo menos 3 oportunidades de negócio qualificadas documentadas ao longo de 2027 com dor, hipótese de valor, métrica alvo e viabilidade técnica"}, {"done": false, "text": "Cada oportunidade apresentada e debatida diretamente com o respectivo stakeholder de negócio/produto"}, {"done": false, "text": "Pelo menos 1 oportunidade avançando para discovery estruturado, experimento ou entrada formal no roadmap"}]}, {"name": "Processo de gestão de incidentes e postmortems blameless", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Eng. Software e SRE", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Garantir 100% dos serviços críticos com SLIs-SLOs, postmortems blameless e modelo de capacidade", "kr": "KR 2.2.2", "objetivo": "Elevar o repertório em Engenharia de Software e consolidar cultura de SRE no ecossistema", "summary": "", "checklist": [{"done": false, "text": "Critérios claros de severidade e fluxo de resposta/comunicação de incidentes alinhados com o time"}, {"done": false, "text": "Template e ritual de postmortem blameless operando para 100% dos incidentes relevantes"}, {"done": false, "text": "Mecanismo de priorização e acompanhamento das ações corretivas no backlog"}]}, {"name": "Ritual recorrente de demos técnicas do time", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Sustentar 2 rituais de time (12+ sessões) e 2+ frentes estratégicas autônomas", "kr": "KR 1.2.3", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "", "checklist": [{"done": false, "text": "Cadência recorrente de demos criada para compartilhar entregas do time e ampliar visibilidade"}, {"done": false, "text": "Ambiente seguro para prática de apresentação e storytelling técnico"}, {"done": false, "text": "Rotatividade de apresentadores ao longo do ano"}]}, {"name": "Ritual recorrente de RFCs blameless e revisão arquitetural", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Sustentar 2 rituais de time (12+ sessões) e 2+ frentes estratégicas autônomas", "kr": "KR 1.2.3", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "", "checklist": [{"done": false, "text": "Template leve de RFC e formato de revisão técnica construtiva definidos com o time"}, {"done": false, "text": "Cadência recorrente estabelecida e mantida ao longo do ano"}, {"done": false, "text": "Participação rotativa de diferentes integrantes na apresentação e discussão de decisões técnicas"}]}, {"name": "Roadmap de Plataforma como Produto com revisão trimestral", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Engenharia de Plataforma", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Mapear 100% dos Golden Paths, instituir 2+ métricas DevEx-CSAT e revisar roadmap 4x ao ano", "kr": "KR 2.3.2", "objetivo": "Consolidar a disciplina de Engenharia de Plataforma (Plataforma como Produto)", "summary": "", "checklist": [{"done": false, "text": "Visão de médio prazo da ML Platform e do Decision Engine estruturada por valor entregue aos usuários internos e ao negócio"}, {"done": false, "text": "4 revisões trimestrais realizadas conectando métricas de adoção, feedback dos consumidores e prioridades estratégicas"}, {"done": false, "text": "Alinhamento transparente com o time, pares e stakeholders sobre o que entra e o que fica fora do trimestre"}]}, {"name": "Segurança e Governança de GenAI - OWASP LLM, MRM e MCP-A2A", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Generative AI", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 3 estudos de GenAI em produção e consolidar 1 checklist completo de governança", "kr": "KR 2.4.1", "objetivo": "Aprofundar domínio em Engenharia de GenAI em produção, governança de risco e arquiteturas híbridas", "summary": "Estudar controles críticos de risco para GenAI em instituições financeiras: OWASP Top 10 for LLM Applications (prompt injection, vazamento de dados, limites determinísticos), padrões de Model Risk Management (MRM) e maturação de protocolos de interoperabilidade agêntica (MCP e A2A).", "checklist": []}, {"name": "Sessões de análise gerencial de modelos em produção (3+ modelos)", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "entrega", "prioridade": "", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 2 livros de ML clássico e tabular e realizar 3+ sessões de análise de modelos em produção", "kr": "KR 3.1.1", "objetivo": "Construir fluência profunda em Machine Learning clássico e avaliação de modelos em produção", "summary": "", "checklist": [{"done": false, "text": "Pelo menos 3 sessões de leitura arquitetural/modelagem realizadas junto ao time sobre modelos reais em produção"}, {"done": false, "text": "Revisão estruturada de hipótese de negócio, features críticas, risco de leakage, calibração, métricas offline e riscos de drift"}, {"done": false, "text": "Aprendizados registrados como referência para futuras revisões de design"}]}, {"name": "Site Reliability Engineering - Google", "pilar": "Engenharia de ML, Software e Plataformas", "trilha": "Eng. Software e SRE", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 2 livros de referência em Sistemas Distribuídos e SRE com síntese de trade-offs", "kr": "KR 2.2.1", "objetivo": "Elevar o repertório em Engenharia de Software e consolidar cultura de SRE no ecossistema", "summary": "Dominar os princípios clássicos de SRE sob a perspectiva de gestão de engenharia: SLIs/SLOs, Error Budgets, eliminação de toil, monitoramento acionável, resposta a incidentes, cultura de postmortem blameless e gestão de risco operacional.", "checklist": []}, {"name": "Team Topologies - Skelton e Pais", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "estudo", "prioridade": "renuncia", "status": "backlog", "quarter": "", "startDate": "", "dueDate": "", "days": 0, "resultado": "Concluir 3 livros de segurança psicológica, gestão de engenharia e topologia de times", "kr": "KR 1.2.1", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "Aplicar modelos de topologia de times e modos de interação para equilibrar com clareza o fluxo de produto (Decision Engine) e a operação de plataforma (ML Platform) reduzindo carga cognitiva.", "checklist": []}, {"name": "Thanks for the Feedback - Stone e Heen", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q1", "startDate": "2027-02-22", "dueDate": "2027-03-21", "days": 28, "resultado": "Concluir 3 livros táticos de escuta reflexiva, 1-1s e feedback", "kr": "KR 1.1.1", "objetivo": "Dominar mecânicas práticas de escuta ativa, 1-1s e feedback acionável", "summary": "Aprofundar a mecânica de dar e receber feedback de forma construtiva (entendendo gatilhos de verdade, relacionamento e identidade) combinada com a estrutura SBI (Situação–Comportamento–Impacto).", "checklist": []}, {"name": "The Fearless Organization - Amy Edmondson", "pilar": "Liderança e Pessoas", "trilha": "Team Leadership", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q2", "startDate": "2027-03-22", "dueDate": "2027-04-11", "days": 21, "resultado": "Concluir 3 livros de segurança psicológica, gestão de engenharia e topologia de times", "kr": "KR 1.2.1", "objetivo": "Acelerar o desenvolvimento individual, a segurança psicológica e a autonomia do time", "summary": "Aprender práticas baseadas em evidência para construir segurança psicológica no time: encorajar questionamentos, erros sem culpa, participação de todas as vozes e aprendizado contínuo.", "checklist": []}, {"name": "Trustworthy Online Controlled Experiments - Kohavi, Tang e Xu", "pilar": "Ciência de Dados e Experimentação", "trilha": "Advanced Analytics", "tipo": "estudo", "prioridade": "P0", "status": "backlog", "quarter": "Q4", "startDate": "2027-10-25", "dueDate": "2027-12-05", "days": 42, "resultado": "Concluir trilha ponta a ponta de experimentação, inferência causal e personalização (4 estudos)", "kr": "KR 3.2.1", "objetivo": "Dominar experimentação online, inferência causal e paradigmas de personalização para o Decision Engine", "summary": "Dominar experimentação controlada online de ponta a ponta: definição de OEC (Overall Evaluation Criterion), métricas guardrail, randomização, armadilhas de produção (Sample Ratio Mismatch, novelty/primacy effect, interferência, Twyman's Law) e arquitetura de plataformas de experimentação em escala.", "checklist": []}]};
+    const YEAR = DATA.year;
+    const YEAR_START = new Date(YEAR + "-01-01T00:00:00");
+    const YEAR_END = new Date(YEAR + "-12-31T00:00:00");
+    const TOTAL_DAYS = Math.round((YEAR_END - YEAR_START) / 86400000) + 1;
+    const MONTHS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+    const COLORS = { estudo: "var(--estudo)", certificacao: "var(--certificacao)", entrega: "var(--entrega)" };
+    const ICONS = { estudo: "📚", certificacao: "🏅", entrega: "🎯" };
+    const STATUS_LABEL = { "backlog": "📋 Backlog", "in-progress": "🔄 Em andamento", "done": "✅ Concluído", "dropped": "⛔ Cancelado" };
+
+    let showExtra = false;
+    const collapsed = new Set();
+
+    // Theme init
+    const savedTheme = localStorage.getItem("pdp2027-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    document.getElementById("toggleTheme").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("pdp2027-theme", next);
+    });
+
+    document.getElementById("subtitle").textContent =
+      `ML Engineering Manager · Daily Banking · Atualizado em ${DATA.generatedAt}`;
+
+    // Populate pilar dropdown
+    const pilarSel = document.getElementById("filterPilar");
+    DATA.focos.forEach(f => {
+      const opt = document.createElement("option");
+      opt.value = f.pilar;
+      opt.textContent = `${f.codigo} · ${f.pilar}`;
+      pilarSel.appendChild(opt);
+    });
+
+    function dayOffset(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return Math.max(0, Math.min(TOTAL_DAYS - 1, Math.round((d - YEAR_START) / 86400000)));
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    }
+
+    function getFiltered() {
+      const p = pilarSel.value;
+      const t = document.getElementById("filterTipo").value;
+      const st = document.getElementById("filterStatus").value;
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      return DATA.entregas.filter(e => {
+        if (p && e.pilar !== p) return false;
+        if (t && e.tipo !== t) return false;
+        if (st && e.status !== st) return false;
+        if (q) {
+          const hay = (e.name + " " + e.trilha + " " + e.kr + " " + e.resultado + " " + e.pilar).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderKPIs(items) {
+      const scheduled = items.filter(e => e.startDate && e.dueDate && e.prioridade !== "renuncia");
+      const unscheduled = items.filter(e => (!e.startDate || !e.dueDate) && e.prioridade !== "renuncia");
+      const renuncias = items.filter(e => e.prioridade === "renuncia");
+      const done = scheduled.filter(e => e.status === "done").length;
+      const inProg = scheduled.filter(e => e.status === "in-progress").length;
+      const totalWeeks = Math.round(scheduled.reduce((acc, e) => acc + e.days, 0) / 7);
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi"><div class="label">Agendados no Gantt</div><div class="val">${scheduled.length}</div><div class="sub">~${totalWeeks} semanas alocadas</div></div>
+        <div class="kpi"><div class="label">Em Andamento / Concluídos</div><div class="val">${inProg} / ${done}</div><div class="sub">de ${scheduled.length} agendados</div></div>
+        <div class="kpi"><div class="label">Aguardando Data</div><div class="val">${unscheduled.length}</div><div class="sub">entregas práticas a agendar</div></div>
+        <div class="kpi"><div class="label">Renúncias Conscientes</div><div class="val">${renuncias.length}</div><div class="sub">mantidas em backlog</div></div>
+      `;
+    }
+
+    function renderGantt() {
+      const items = getFiltered();
+      renderKPIs(items);
+      const scheduled = items.filter(e => e.startDate && e.dueDate && e.prioridade !== "renuncia");
+
+      const julyPct = (dayOffset(`${YEAR}-07-01`) / TOTAL_DAYS) * 100;
+      const now = new Date();
+      let todayPct = null;
+      if (now.getFullYear() === YEAR) {
+        const isoToday = now.toISOString().slice(0, 10);
+        todayPct = (dayOffset(isoToday) / TOTAL_DAYS) * 100;
+      }
+
+      // Quarter proportions
+      const qBounds = [
+        ["Q1 · Jan–Mar", `${YEAR}-01-01`, `${YEAR}-03-31`],
+        ["Q2 · Abr–Jun", `${YEAR}-04-01`, `${YEAR}-06-30`],
+        ["Q3 · Jul–Set", `${YEAR}-07-01`, `${YEAR}-09-30`],
+        ["Q4 · Out–Dez", `${YEAR}-10-01`, `${YEAR}-12-31`],
+      ];
+      const qHtml = qBounds.map(([lbl, s, e]) => {
+        const w = ((dayOffset(e) - dayOffset(s) + 1) / TOTAL_DAYS) * 100;
+        return `<div class="q-col" style="width:${w}%">${lbl}</div>`;
+      }).join("");
+
+      const mHtml = MONTHS.map((m, idx) => {
+        const days = new Date(YEAR, idx + 1, 0).getDate();
+        const w = (days / TOTAL_DAYS) * 100;
+        const cls = idx === 6 ? "m-col july" : "m-col";
+        const lbl = idx === 6 ? `${m} 🚀` : m;
+        return `<div class="${cls}" style="width:${w}%">${lbl}</div>`;
+      }).join("");
+
+      let htmlOut = `
+        <div class="gantt-row header-q">
+          <div class="cell-left">Pilar / Entregável</div>
+          <div class="timeline-cols">${qHtml}</div>
+        </div>
+        <div class="gantt-row header-m">
+          <div class="cell-left">Trilha & Status</div>
+          <div class="timeline-cols">${mHtml}</div>
+        </div>
+      `;
+
+      let renderedAny = false;
+      DATA.focos.forEach(foco => {
+        const laneItems = scheduled
+          .filter(e => e.pilar === foco.pilar)
+          .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.name.localeCompare(b.name));
+        if (!laneItems.length) return;
+        renderedAny = true;
+        const isCollapsed = collapsed.has(foco.pilar);
+        const arrow = isCollapsed ? "▸" : "▾";
+        htmlOut += `
+          <div class="gantt-row group-row" data-pilar="${esc(foco.pilar)}">
+            <div class="cell-left">${arrow} ${esc(foco.codigo)} · ${esc(foco.pilar)} <span class="badge">${laneItems.length}</span></div>
+            <div class="timeline-track" style="height:36px">
+              <div class="anchor-line" style="left:${julyPct}%"></div>
+              ${todayPct !== null ? `<div class="today-line" style="left:${todayPct}%"></div>` : ""}
+            </div>
+          </div>
+        `;
+        if (!isCollapsed) {
+          laneItems.forEach(item => {
+            const leftPct = (dayOffset(item.startDate) / TOTAL_DAYS) * 100;
+            const widthPct = Math.max(2.2, (item.days / TOTAL_DAYS) * 100);
+            const color = COLORS[item.tipo] || "var(--entrega)";
+            const icon = ICONS[item.tipo] || "🎯";
+            const weeks = (item.days / 7).toFixed(1).replace(/\.0$/, "");
+            const idx = DATA.entregas.indexOf(item);
+            htmlOut += `
+              <div class="gantt-row item-row">
+                <div class="cell-left" data-idx="${idx}">
+                  <span>${icon}</span>
+                  <span class="item-title" title="${esc(item.name)}">${esc(item.name)}</span>
+                  ${item.prioridade === "P0" ? '<span class="badge p0">P0</span>' : ""}
+                </div>
+                <div class="timeline-track">
+                  <div class="anchor-line" style="left:${julyPct}%"></div>
+                  ${todayPct !== null ? `<div class="today-line" style="left:${todayPct}%"></div>` : ""}
+                  <div class="bar ${item.status === "done" ? "done" : ""}"
+                       data-idx="${idx}"
+                       style="left:${leftPct}%;width:${widthPct}%;background:${color}">
+                    ${esc(item.quarter || "")} · ${weeks}s
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+      });
+
+      if (!renderedAny) {
+        htmlOut += `<div class="empty-msg">Nenhum item agendado corresponde aos filtros atuais.</div>`;
+      }
+
+      const ganttEl = document.getElementById("gantt");
+      ganttEl.innerHTML = htmlOut;
+
+      ganttEl.querySelectorAll(".group-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const p = row.getAttribute("data-pilar");
+          if (collapsed.has(p)) collapsed.delete(p); else collapsed.add(p);
+          renderGantt();
+        });
+      });
+
+      const tooltip = document.getElementById("tooltip");
+      ganttEl.querySelectorAll(".bar, .item-row .cell-left").forEach(el => {
+        const idx = Number(el.getAttribute("data-idx"));
+        const item = DATA.entregas[idx];
+        el.addEventListener("click", () => openDrawer(item));
+        if (el.classList.contains("bar")) {
+          el.addEventListener("mouseenter", ev => {
+            const weeks = (item.days / 7).toFixed(1).replace(/\.0$/, "");
+            tooltip.innerHTML = `
+              <div class="tt-title">${ICONS[item.tipo] || "🎯"} ${esc(item.name)}</div>
+              <div class="tt-meta">${esc(item.pilar)} · ${esc(item.trilha)}</div>
+              <div class="tt-meta">📅 ${fmtDate(item.startDate)} → ${fmtDate(item.dueDate)} (${weeks} sem · ${esc(item.quarter)})</div>
+              <div class="tt-meta">${STATUS_LABEL[item.status] || item.status} · ${esc(item.kr)}</div>
+            `;
+            tooltip.style.display = "block";
+            moveTooltip(ev);
+          });
+          el.addEventListener("mousemove", moveTooltip);
+          el.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+        }
+      });
+
+      renderExtra(items);
+    }
+
+    function moveTooltip(ev) {
+      const tt = document.getElementById("tooltip");
+      const x = Math.min(window.innerWidth - 360, ev.clientX + 14);
+      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
+      tt.style.left = x + "px";
+      tt.style.top = y + "px";
+    }
+
+    function openDrawer(item) {
+      const weeks = item.days ? `${(item.days / 7).toFixed(1).replace(/\.0$/, "")} semanas` : "Sem data";
+      const checklistHtml = item.checklist && item.checklist.length
+        ? `<h4>Definição de Pronto / Checklist</h4><ul>${item.checklist.map(c => `<li>${c.done ? "✅" : "⬜"} ${esc(c.text)}</li>`).join("")}</ul>`
+        : "";
+      const summaryHtml = item.summary ? `<p style="font-size:0.88rem;color:var(--text-muted)">${esc(item.summary)}</p>` : "";
+      document.getElementById("drawer").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span class="badge">${ICONS[item.tipo] || "🎯"} ${esc(item.tipo)}</span>
+          <button class="btn" onclick="closeDrawer()">Fechar ✕</button>
+        </div>
+        <h2>${esc(item.name)}</h2>
+        ${summaryHtml}
+        <div class="kv">
+          <div class="k">Pilar</div><div>${esc(item.pilar)}</div>
+          <div class="k">Trilha</div><div>${esc(item.trilha)}</div>
+          <div class="k">KR</div><div><strong>${esc(item.kr)}</strong> — ${esc(item.resultado)}</div>
+          <div class="k">Objetivo</div><div>${esc(item.objetivo)}</div>
+          <div class="k">Prioridade</div><div>${esc(item.prioridade || "—")}</div>
+          <div class="k">Status</div><div>${STATUS_LABEL[item.status] || item.status}</div>
+          <div class="k">Janela</div><div>${fmtDate(item.startDate)} → ${fmtDate(item.dueDate)} (${weeks})</div>
+        </div>
+        ${checklistHtml}
+      `;
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+    document.getElementById("drawerBackdrop").addEventListener("click", ev => {
+      if (ev.target.id === "drawerBackdrop") closeDrawer();
+    });
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeDrawer(); });
+
+    function renderExtra(items) {
+      const container = document.getElementById("extraContainer");
+      if (!showExtra) { container.style.display = "none"; return; }
+      container.style.display = "block";
+      const unscheduled = items.filter(e => (!e.startDate || !e.dueDate) && e.prioridade !== "renuncia");
+      const renuncias = items.filter(e => e.prioridade === "renuncia");
+
+      const makeTable = (rows) => rows.length ? `
+        <table class="extra">
+          <thead><tr><th>Item</th><th>Pilar</th><th>Trilha</th><th>Tipo</th><th>Status</th></tr></thead>
+          <tbody>${rows.map(e => {
+            const idx = DATA.entregas.indexOf(e);
+            return `<tr style="cursor:pointer" onclick="openDrawer(DATA.entregas[${idx}])">
+              <td>${ICONS[e.tipo] || "🎯"} ${esc(e.name)}</td>
+              <td>${esc(e.pilar)}</td>
+              <td>${esc(e.trilha)}</td>
+              <td>${esc(e.tipo)}</td>
+              <td>${STATUS_LABEL[e.status] || e.status}</td>
+            </tr>`;
+          }).join("")}</tbody>
+        </table>` : `<p style="color:var(--text-muted);font-size:0.86rem">Nenhum item nesta categoria.</p>`;
+
+      container.innerHTML = `
+        <section class="extra-section">
+          <h3>⏳ Aguardando alocação de data (${unscheduled.length})</h3>
+          ${makeTable(unscheduled)}
+        </section>
+        <section class="extra-section">
+          <h3>⏸️ Renúncias conscientes em backlog (${renuncias.length})</h3>
+          ${makeTable(renuncias)}
+        </section>
+      `;
+    }
+
+    document.getElementById("toggleExtra").addEventListener("click", ev => {
+      showExtra = !showExtra;
+      ev.target.textContent = showExtra ? "Ocultar sem data / renúncias" : "Mostrar sem data / renúncias";
+      renderExtra(getFiltered());
+    });
+
+    ["filterPilar", "filterTipo", "filterStatus"].forEach(id =>
+      document.getElementById(id).addEventListener("change", renderGantt)
+    );
+    document.getElementById("searchBox").addEventListener("input", renderGantt);
+
+    renderGantt();
+  </script>
+</body>
+</html>

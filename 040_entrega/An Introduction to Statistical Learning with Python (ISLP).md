@@ -4,10 +4,11 @@ trilha: Advanced Analytics
 resultado:
   - "[[Concluir 2 livros de ML clássico e tabular e realizar 3+ sessões de análise de modelos em produção]]"
 tipo: estudo
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q3
+startDate: 2027-08-02
+dueDate: 2027-09-26
 tags:
   - pdp-2027
   - entrega

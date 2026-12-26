@@ -4,6 +4,7 @@ trilha: Eng. Software e SRE
 resultado:
   - "[[Concluir 2 livros de referência em Sistemas Distribuídos e SRE com síntese de trade-offs]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

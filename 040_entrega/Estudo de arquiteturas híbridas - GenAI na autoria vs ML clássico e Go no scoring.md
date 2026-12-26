@@ -4,6 +4,7 @@ trilha: Generative AI
 resultado:
   - "[[Concluir 1 estudo arquitetural avaliando 3+ cenários híbridos e mapa de trade-offs]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

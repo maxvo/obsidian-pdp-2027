@@ -4,6 +4,7 @@ trilha: Databricks
 resultado:
   - "[[Concluir 3 trilhas técnicas de Databricks e obter 1 certificação oficial ML Associate]]"
 tipo: certificacao
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

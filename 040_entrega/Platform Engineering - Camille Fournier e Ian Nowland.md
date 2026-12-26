@@ -4,6 +4,7 @@ trilha: Engenharia de Plataforma
 resultado:
   - "[[Concluir 1 livro referência em Engenharia de Plataforma voltado a liderança técnica e produto]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:

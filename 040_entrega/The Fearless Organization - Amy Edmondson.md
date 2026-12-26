@@ -4,10 +4,11 @@ trilha: Team Leadership
 resultado:
   - "[[Concluir 3 livros de segurança psicológica, gestão de engenharia e topologia de times]]"
 tipo: estudo
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q2
+startDate: 2027-03-22
+dueDate: 2027-04-11
 tags:
   - pdp-2027
   - entrega

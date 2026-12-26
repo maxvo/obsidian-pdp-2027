@@ -4,6 +4,7 @@ trilha: Advanced Analytics
 resultado:
   - "[[Concluir 2 livros de ML clássico e tabular e realizar 3+ sessões de análise de modelos em produção]]"
 tipo: estudo
+prioridade: renuncia
 status: backlog
 quarter:
 startDate:
