@@ -111,6 +111,7 @@ views:
       - Q2
       - Q3
       - Q4
+      - Contínuo
       - 
     order:
       - file.name

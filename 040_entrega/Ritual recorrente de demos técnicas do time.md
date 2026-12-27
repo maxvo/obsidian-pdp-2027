@@ -4,10 +4,11 @@ trilha: Team Leadership
 resultado:
   - "[[Sustentar 2 rituais de time (12+ sessões) e 2+ frentes estratégicas autônomas]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q1
+startDate: 2027-01-04
+dueDate: 2027-03-31
 tags:
   - pdp-2027
   - entrega

@@ -1,42 +1,485 @@
 {
-	"nodes":[
-		{"id":"f7da0c6b084a0744","type":"group","x":-444,"y":0,"width":4150,"height":280,"color":"#64748B","label":"F1 — Liderança e Pessoas"},
-		{"id":"d24e2cf788b949b0","type":"group","x":-444,"y":336,"width":4150,"height":280,"color":"#64748B","label":"F2 — Engenharia de ML, Software e Plataformas"},
-		{"id":"810f10fa5ceb2f90","type":"group","x":-444,"y":672,"width":4150,"height":280,"color":"#64748B","label":"F3 — Ciência de Dados e Experimentação"},
-		{"id":"95e729532a5480cd","type":"group","x":-444,"y":1008,"width":4150,"height":168,"color":"#64748B","label":"F4 — Negócio, Produto e Relacionamento"},
-		{"id":"ce287cb35ffaa498","type":"text","x":-420,"y":-200,"width":380,"height":130,"color":"#6366F1","text":"### 🗓️ Roadmap Gantt 2027\n📚 `estudo` (Violeta) · 🏅 `certificação` (Pink) · 🎯 `entrega` (Esmeralda)\n🚀 Âncora: **Julho/2027 (Databricks)**"},
-		{"id":"f4bfeeb8ccc0b0ad","type":"text","x":0,"y":-200,"width":892,"height":56,"color":"#475569","text":"### Q1 · Jan–Mar"},
-		{"id":"32434b888a693d03","type":"text","x":900,"y":-200,"width":902,"height":56,"color":"#475569","text":"### Q2 · Abr–Jun"},
-		{"id":"d53574a6c8246b13","type":"text","x":1810,"y":-200,"width":912,"height":56,"color":"#475569","text":"### Q3 · Jul–Set"},
-		{"id":"603f44bc5b96106f","type":"text","x":2730,"y":-200,"width":912,"height":56,"color":"#475569","text":"### Q4 · Out–Dez"},
-		{"id":"77fd271016380f87","type":"text","x":0,"y":-124,"width":302,"height":54,"color":"#64748B","text":"**Jan 27**"},
-		{"id":"1fe2a47d6ee449ab","type":"text","x":310,"y":-124,"width":272,"height":54,"color":"#64748B","text":"**Fev 27**"},
-		{"id":"3252be926c47e226","type":"text","x":590,"y":-124,"width":302,"height":54,"color":"#64748B","text":"**Mar 27**"},
-		{"id":"2b3111f5cbd14c22","type":"text","x":900,"y":-124,"width":292,"height":54,"color":"#64748B","text":"**Abr 27**"},
-		{"id":"253f61ec3237c3d1","type":"text","x":1200,"y":-124,"width":302,"height":54,"color":"#64748B","text":"**Mai 27**"},
-		{"id":"ac4225974ed5b344","type":"text","x":1510,"y":-124,"width":292,"height":54,"color":"#64748B","text":"**Jun 27**"},
-		{"id":"58f064a83f38d0f4","type":"text","x":1810,"y":-124,"width":302,"height":54,"color":"#D97706","text":"**Jul 27** 🚀 Databricks"},
-		{"id":"52277be8dee83db3","type":"text","x":2120,"y":-124,"width":302,"height":54,"color":"#64748B","text":"**Ago 27**"},
-		{"id":"ed7ed099510c0dfe","type":"text","x":2430,"y":-124,"width":292,"height":54,"color":"#64748B","text":"**Set 27**"},
-		{"id":"394a411babd3b3dd","type":"text","x":2730,"y":-124,"width":302,"height":54,"color":"#64748B","text":"**Out 27**"},
-		{"id":"4ffb0b7948e0f38b","type":"text","x":3040,"y":-124,"width":292,"height":54,"color":"#64748B","text":"**Nov 27**"},
-		{"id":"2ac089c3fc1bba71","type":"text","x":3340,"y":-124,"width":302,"height":54,"color":"#64748B","text":"**Dez 27**"},
-		{"id":"e4c6cdf5c63c6b5d","type":"text","x":-420,"y":36,"width":380,"height":208,"color":"#6366F1","text":"**F1 · Liderança e Pessoas**\n\n[[010.1_Ser referência na liderança e desenvolvimento de pessoas|Ser referência na liderança e desenvolvimento de pessoas]]\n\n📅 `4` agendados · ⏳ `11` sem data · ⏸️ `2` renúncias"},
-		{"id":"e3b11ba69ace50f7","type":"text","x":30,"y":36,"width":280,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `04/01→31/01` (4s)\n[[Listening Well - William R. Miller]]"},
-		{"id":"b0bf761ecc324a68","type":"text","x":310,"y":148,"width":240,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `01/02→21/02` (3s)\n[[Glad We Met - Steven G. Rogelberg]]"},
-		{"id":"016b9d149eff72fe","type":"text","x":520,"y":36,"width":280,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `22/02→21/03` (4s)\n[[Thanks for the Feedback - Stone e Heen]]"},
-		{"id":"5afa2c8b9a657b39","type":"text","x":800,"y":148,"width":240,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `22/03→11/04` (3s)\n[[The Fearless Organization - Amy Edmondson]]"},
-		{"id":"82f62af904bcd10a","type":"text","x":-420,"y":372,"width":380,"height":208,"color":"#6366F1","text":"**F2 · Engenharia de ML, Software e Plataformas**\n\n[[010.2_Ser referência técnica em Engenharia de ML, Software e Plataformas|Ser referência técnica em Engenharia de ML, Software e Plataformas]]\n\n📅 `4` agendados · ⏳ `9` sem data · ⏸️ `8` renúncias"},
-		{"id":"27ec82aeb380899b","type":"text","x":1010,"y":372,"width":280,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `12/04→09/05` (4s)\n[[Databricks - Fundamentals, Unity Catalog, Lakeflow e Bundles]]"},
-		{"id":"c91f8b049dea08a0","type":"text","x":1290,"y":484,"width":240,"height":96,"color":"#EC4899","text":"🏅 **P0** · 📋 · `10/05→16/05` (1s)\n[[Databricks Fundamentals Accreditation]]"},
-		{"id":"e9303e18efe7878a","type":"text","x":1360,"y":372,"width":490,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `17/05→04/07` (7s)\n[[Databricks ML Stack - Feature Store UC, MLflow, Data Profiling e Model Serving]]"},
-		{"id":"9be4f921fa08ba25","type":"text","x":1850,"y":484,"width":280,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `05/07→01/08` (4s)\n[[Databricks Well-Architected Framework e FinOps]]"},
-		{"id":"a24dcc1baf9b9c5b","type":"text","x":-420,"y":708,"width":380,"height":208,"color":"#6366F1","text":"**F3 · Ciência de Dados e Experimentação**\n\n[[010.3_Aprofundar fluência técnica em Ciência de Dados e Experimentação|Aprofundar fluência técnica em Ciência de Dados e Experimentação]]\n\n📅 `3` agendados · ⏳ `3` sem data · ⏸️ `3` renúncias"},
-		{"id":"d21ca8f9eac706e3","type":"text","x":2130,"y":708,"width":560,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `02/08→26/09` (8s)\n[[An Introduction to Statistical Learning with Python (ISLP)]]"},
-		{"id":"74b9f9ceb932479e","type":"text","x":2690,"y":820,"width":280,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `27/09→24/10` (4s)\n[[Fundamentos estatísticos de testes de hipótese e A-B (poder, SRM, CUPED)]]"},
-		{"id":"cb014e886df17aa7","type":"text","x":2970,"y":708,"width":420,"height":96,"color":"#8B5CF6","text":"📚 **P0** · 📋 · `25/10→05/12` (6s)\n[[Trustworthy Online Controlled Experiments - Kohavi, Tang e Xu]]"},
-		{"id":"91c809371f3560c9","type":"text","x":-420,"y":1044,"width":380,"height":110,"color":"#6366F1","text":"**F4 · Negócio, Produto e Relacionamento**\n\n[[010.4_Fortalecer relacionamento, visão de negócio e produto|Fortalecer relacionamento, visão de negócio e produto]]\n\n📅 `0` agendados · ⏳ `6` sem data · ⏸️ `2` renúncias"},
-		{"id":"825d64822775beeb","type":"text","x":20,"y":1044,"width":520,"height":96,"color":"#64748B","text":"*Nenhum item com data alocada ainda neste pilar.*\nDefina `startDate` e `dueDate` em [[00_Entregas_2027.base]] e rode `gerar_roadmap_gantt.py`."}
-	],
-	"edges":[]
+  "nodes": [
+    {
+      "id": "f7da0c6b084a0744",
+      "type": "group",
+      "x": -444,
+      "y": 0,
+      "width": 4150,
+      "height": 952,
+      "color": "#64748B",
+      "label": "F1 — Liderança e Pessoas"
+    },
+    {
+      "id": "d24e2cf788b949b0",
+      "type": "group",
+      "x": -444,
+      "y": 1008,
+      "width": 4150,
+      "height": 280,
+      "color": "#64748B",
+      "label": "F2 — Engenharia de ML, Software e Plataformas"
+    },
+    {
+      "id": "810f10fa5ceb2f90",
+      "type": "group",
+      "x": -444,
+      "y": 1344,
+      "width": 4150,
+      "height": 280,
+      "color": "#64748B",
+      "label": "F3 — Ciência de Dados e Experimentação"
+    },
+    {
+      "id": "95e729532a5480cd",
+      "type": "group",
+      "x": -444,
+      "y": 1680,
+      "width": 4150,
+      "height": 168,
+      "color": "#64748B",
+      "label": "F4 — Negócio, Produto e Relacionamento"
+    },
+    {
+      "id": "ce287cb35ffaa498",
+      "type": "text",
+      "x": -420,
+      "y": -200,
+      "width": 380,
+      "height": 130,
+      "color": "#6366F1",
+      "text": "### 🗓️ Roadmap Gantt 2027\n📚 `estudo` (Violeta) · 🏅 `certificação` (Pink) · 🎯 `entrega` (Esmeralda)\n🚀 Âncora: **Julho/2027 (Databricks)**"
+    },
+    {
+      "id": "f4bfeeb8ccc0b0ad",
+      "type": "text",
+      "x": 0,
+      "y": -200,
+      "width": 892,
+      "height": 56,
+      "color": "#475569",
+      "text": "### Q1 · Jan–Mar"
+    },
+    {
+      "id": "32434b888a693d03",
+      "type": "text",
+      "x": 900,
+      "y": -200,
+      "width": 902,
+      "height": 56,
+      "color": "#475569",
+      "text": "### Q2 · Abr–Jun"
+    },
+    {
+      "id": "d53574a6c8246b13",
+      "type": "text",
+      "x": 1810,
+      "y": -200,
+      "width": 912,
+      "height": 56,
+      "color": "#475569",
+      "text": "### Q3 · Jul–Set"
+    },
+    {
+      "id": "603f44bc5b96106f",
+      "type": "text",
+      "x": 2730,
+      "y": -200,
+      "width": 912,
+      "height": 56,
+      "color": "#475569",
+      "text": "### Q4 · Out–Dez"
+    },
+    {
+      "id": "77fd271016380f87",
+      "type": "text",
+      "x": 0,
+      "y": -124,
+      "width": 302,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Jan 27**"
+    },
+    {
+      "id": "1fe2a47d6ee449ab",
+      "type": "text",
+      "x": 310,
+      "y": -124,
+      "width": 272,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Fev 27**"
+    },
+    {
+      "id": "3252be926c47e226",
+      "type": "text",
+      "x": 590,
+      "y": -124,
+      "width": 302,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Mar 27**"
+    },
+    {
+      "id": "2b3111f5cbd14c22",
+      "type": "text",
+      "x": 900,
+      "y": -124,
+      "width": 292,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Abr 27**"
+    },
+    {
+      "id": "253f61ec3237c3d1",
+      "type": "text",
+      "x": 1200,
+      "y": -124,
+      "width": 302,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Mai 27**"
+    },
+    {
+      "id": "ac4225974ed5b344",
+      "type": "text",
+      "x": 1510,
+      "y": -124,
+      "width": 292,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Jun 27**"
+    },
+    {
+      "id": "58f064a83f38d0f4",
+      "type": "text",
+      "x": 1810,
+      "y": -124,
+      "width": 302,
+      "height": 54,
+      "color": "#D97706",
+      "text": "**Jul 27** 🚀 Databricks"
+    },
+    {
+      "id": "52277be8dee83db3",
+      "type": "text",
+      "x": 2120,
+      "y": -124,
+      "width": 302,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Ago 27**"
+    },
+    {
+      "id": "ed7ed099510c0dfe",
+      "type": "text",
+      "x": 2430,
+      "y": -124,
+      "width": 292,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Set 27**"
+    },
+    {
+      "id": "394a411babd3b3dd",
+      "type": "text",
+      "x": 2730,
+      "y": -124,
+      "width": 302,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Out 27**"
+    },
+    {
+      "id": "4ffb0b7948e0f38b",
+      "type": "text",
+      "x": 3040,
+      "y": -124,
+      "width": 292,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Nov 27**"
+    },
+    {
+      "id": "2ac089c3fc1bba71",
+      "type": "text",
+      "x": 3340,
+      "y": -124,
+      "width": 302,
+      "height": 54,
+      "color": "#64748B",
+      "text": "**Dez 27**"
+    },
+    {
+      "id": "e4c6cdf5c63c6b5d",
+      "type": "text",
+      "x": -420,
+      "y": 36,
+      "width": 380,
+      "height": 880,
+      "color": "#6366F1",
+      "text": "**F1 · Liderança e Pessoas**\n\n[[010.1_Ser referência na liderança e desenvolvimento de pessoas|Ser referência na liderança e desenvolvimento de pessoas]]\n\n📅 `15` agendados · ⏸️ `2` renúncias"
+    },
+    {
+      "id": "e3b11ba69ace50f7",
+      "type": "text",
+      "x": 30,
+      "y": 36,
+      "width": 280,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `04/01→31/01` (4s)\n[[Listening Well - William R. Miller]]"
+    },
+    {
+      "id": "1f73e6bf4852a01a",
+      "type": "text",
+      "x": 30,
+      "y": 148,
+      "width": 870,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `04/01→31/03` (12.4s)\n[[Construção colaborativa de PDIs individuais do time]]"
+    },
+    {
+      "id": "2f74eb6fe5525e2f",
+      "type": "text",
+      "x": 30,
+      "y": 260,
+      "width": 870,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `04/01→31/03` (12.4s)\n[[Playbook pessoal de 1-1s, escuta ativa e feedback SBI]]"
+    },
+    {
+      "id": "faea82f9aa72fc2f",
+      "type": "text",
+      "x": 30,
+      "y": 372,
+      "width": 870,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `04/01→31/03` (12.4s)\n[[Ritual recorrente de demos técnicas do time]]"
+    },
+    {
+      "id": "b0bf761ecc324a68",
+      "type": "text",
+      "x": 310,
+      "y": 484,
+      "width": 240,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `01/02→21/02` (3s)\n[[Glad We Met - Steven G. Rogelberg]]"
+    },
+    {
+      "id": "016b9d149eff72fe",
+      "type": "text",
+      "x": 520,
+      "y": 36,
+      "width": 280,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `22/02→21/03` (4s)\n[[Thanks for the Feedback - Stone e Heen]]"
+    },
+    {
+      "id": "a0a2c02e64fa5585",
+      "type": "text",
+      "x": 590,
+      "y": 484,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/03→31/03` (4.4s)\n[[Alinhamento documentado de expectativas e critérios de evolução]]"
+    },
+    {
+      "id": "3a36f6eefe9b8ca9",
+      "type": "text",
+      "x": 590,
+      "y": 596,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/03→31/03` (4.4s)\n[[Ciclo de avaliação e feedback formal em sistema - T1]]"
+    },
+    {
+      "id": "5afa2c8b9a657b39",
+      "type": "text",
+      "x": 800,
+      "y": 708,
+      "width": 240,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `22/03→11/04` (3s)\n[[The Fearless Organization - Amy Edmondson]]"
+    },
+    {
+      "id": "696888164e100063",
+      "type": "text",
+      "x": 900,
+      "y": 36,
+      "width": 300,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/04→30/04` (4.3s)\n[[Ritual recorrente de RFCs blameless e revisão arquitetural]]"
+    },
+    {
+      "id": "be4ea2df4d96422b",
+      "type": "text",
+      "x": 900,
+      "y": 820,
+      "width": 2750,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/04→31/12` (39.3s)\n[[Frentes técnicas estratégicas conduzidas com autonomia pelo time]]"
+    },
+    {
+      "id": "994ff1eef7a1ac3e",
+      "type": "text",
+      "x": 1510,
+      "y": 36,
+      "width": 300,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/06→30/06` (4.3s)\n[[Ciclo de avaliação e feedback formal em sistema - T2]]"
+    },
+    {
+      "id": "976650d6fc0fc517",
+      "type": "text",
+      "x": 2430,
+      "y": 36,
+      "width": 300,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/09→30/09` (4.3s)\n[[Ciclo de avaliação e feedback formal em sistema - T3]]"
+    },
+    {
+      "id": "90c7fb0f314c3fb5",
+      "type": "text",
+      "x": 3040,
+      "y": 36,
+      "width": 610,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/11→31/12` (8.7s)\n[[Pesquisa e retrospectiva de feedback 360° ascendente]]"
+    },
+    {
+      "id": "a08e85d4b5319905",
+      "type": "text",
+      "x": 3340,
+      "y": 148,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/12→31/12` (4.4s)\n[[Ciclo de avaliação e feedback formal em sistema - T4]]"
+    },
+    {
+      "id": "82f62af904bcd10a",
+      "type": "text",
+      "x": -420,
+      "y": 1044,
+      "width": 380,
+      "height": 208,
+      "color": "#6366F1",
+      "text": "**F2 · Engenharia de ML, Software e Plataformas**\n\n[[010.2_Ser referência técnica em Engenharia de ML, Software e Plataformas|Ser referência técnica em Engenharia de ML, Software e Plataformas]]\n\n📅 `4` agendados · ⏳ `9` sem data · ⏸️ `8` renúncias"
+    },
+    {
+      "id": "27ec82aeb380899b",
+      "type": "text",
+      "x": 1010,
+      "y": 1044,
+      "width": 280,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `12/04→09/05` (4s)\n[[Databricks - Fundamentals, Unity Catalog, Lakeflow e Bundles]]"
+    },
+    {
+      "id": "c91f8b049dea08a0",
+      "type": "text",
+      "x": 1290,
+      "y": 1156,
+      "width": 240,
+      "height": 96,
+      "color": "#EC4899",
+      "text": "🏅 **P0** · 📋 · `10/05→16/05` (1s)\n[[Databricks Fundamentals Accreditation]]"
+    },
+    {
+      "id": "e9303e18efe7878a",
+      "type": "text",
+      "x": 1360,
+      "y": 1044,
+      "width": 490,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `17/05→04/07` (7s)\n[[Databricks ML Stack - Feature Store UC, MLflow, Data Profiling e Model Serving]]"
+    },
+    {
+      "id": "9be4f921fa08ba25",
+      "type": "text",
+      "x": 1850,
+      "y": 1156,
+      "width": 280,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `05/07→01/08` (4s)\n[[Databricks Well-Architected Framework e FinOps]]"
+    },
+    {
+      "id": "a24dcc1baf9b9c5b",
+      "type": "text",
+      "x": -420,
+      "y": 1380,
+      "width": 380,
+      "height": 208,
+      "color": "#6366F1",
+      "text": "**F3 · Ciência de Dados e Experimentação**\n\n[[010.3_Aprofundar fluência técnica em Ciência de Dados e Experimentação|Aprofundar fluência técnica em Ciência de Dados e Experimentação]]\n\n📅 `3` agendados · ⏳ `3` sem data · ⏸️ `3` renúncias"
+    },
+    {
+      "id": "d21ca8f9eac706e3",
+      "type": "text",
+      "x": 2130,
+      "y": 1380,
+      "width": 560,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `02/08→26/09` (8s)\n[[An Introduction to Statistical Learning with Python (ISLP)]]"
+    },
+    {
+      "id": "74b9f9ceb932479e",
+      "type": "text",
+      "x": 2690,
+      "y": 1492,
+      "width": 280,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `27/09→24/10` (4s)\n[[Fundamentos estatísticos de testes de hipótese e A-B (poder, SRM, CUPED)]]"
+    },
+    {
+      "id": "cb014e886df17aa7",
+      "type": "text",
+      "x": 2970,
+      "y": 1380,
+      "width": 420,
+      "height": 96,
+      "color": "#8B5CF6",
+      "text": "📚 **P0** · 📋 · `25/10→05/12` (6s)\n[[Trustworthy Online Controlled Experiments - Kohavi, Tang e Xu]]"
+    },
+    {
+      "id": "91c809371f3560c9",
+      "type": "text",
+      "x": -420,
+      "y": 1716,
+      "width": 380,
+      "height": 110,
+      "color": "#6366F1",
+      "text": "**F4 · Negócio, Produto e Relacionamento**\n\n[[010.4_Fortalecer relacionamento, visão de negócio e produto|Fortalecer relacionamento, visão de negócio e produto]]\n\n📅 `0` agendados · ⏳ `6` sem data · ⏸️ `2` renúncias"
+    },
+    {
+      "id": "825d64822775beeb",
+      "type": "text",
+      "x": 20,
+      "y": 1716,
+      "width": 520,
+      "height": 96,
+      "color": "#64748B",
+      "text": "*Nenhum item com data alocada ainda neste pilar.*\nDefina `startDate` e `dueDate` em [[00_Entregas_2027.base]] e rode `gerar_roadmap_gantt.py`."
+    }
+  ],
+  "edges": []
 }

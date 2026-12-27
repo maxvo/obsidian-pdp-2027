@@ -4,10 +4,11 @@ trilha: Team Leadership
 resultado:
   - "[[Executar 4 ciclos trimestrais de avaliação com feedback formal em sistema]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q4
+startDate: 2027-12-01
+dueDate: 2027-12-31
 tags:
   - pdp-2027
   - entrega

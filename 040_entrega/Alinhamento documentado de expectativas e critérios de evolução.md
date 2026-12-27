@@ -4,10 +4,11 @@ trilha: Team Leadership
 resultado:
   - "[[Manter 100% do time com PDI ativo e clareza de expectativas nos 4 trimestres]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q1
+startDate: 2027-03-01
+dueDate: 2027-03-31
 tags:
   - pdp-2027
   - entrega

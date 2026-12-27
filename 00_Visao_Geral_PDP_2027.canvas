@@ -151,54 +151,54 @@
       "text": "**KR 1.1.2** · `0 / 4 ciclos trimestrais`\n\n[[Executar 4 ciclos trimestrais de avaliação com feedback formal em sistema]]"
     },
     {
-      "id": "6335e44def0f2f7e",
+      "id": "84a31f44b2828716",
       "type": "text",
       "x": 1460,
       "y": 350,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Ciclo de avaliação e feedback formal em sistema - T1]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (01-04→03-31)\n[[Playbook pessoal de 1-1s, escuta ativa e feedback SBI]]"
     },
     {
-      "id": "ab4376281fb0611f",
+      "id": "6335e44def0f2f7e",
       "type": "text",
       "x": 1460,
       "y": 460,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Ciclo de avaliação e feedback formal em sistema - T2]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (03-01→03-31)\n[[Ciclo de avaliação e feedback formal em sistema - T1]]"
     },
     {
-      "id": "ab3f9bc100bc9093",
+      "id": "ab4376281fb0611f",
       "type": "text",
       "x": 1460,
       "y": 570,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Ciclo de avaliação e feedback formal em sistema - T3]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q2** (06-01→06-30)\n[[Ciclo de avaliação e feedback formal em sistema - T2]]"
     },
     {
-      "id": "2f74a7745448599e",
+      "id": "ab3f9bc100bc9093",
       "type": "text",
       "x": 1460,
       "y": 680,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Ciclo de avaliação e feedback formal em sistema - T4]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q3** (09-01→09-30)\n[[Ciclo de avaliação e feedback formal em sistema - T3]]"
     },
     {
-      "id": "84a31f44b2828716",
+      "id": "2f74a7745448599e",
       "type": "text",
       "x": 1460,
       "y": 790,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Playbook pessoal de 1-1s, escuta ativa e feedback SBI]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (12-01→12-31)\n[[Ciclo de avaliação e feedback formal em sistema - T4]]"
     },
     {
       "id": "973ad7a85ae6c539",
@@ -218,7 +218,7 @@
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Pesquisa e retrospectiva de feedback 360° ascendente]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (11-01→12-31)\n[[Pesquisa e retrospectiva de feedback 360° ascendente]]"
     },
     {
       "id": "80c73fa0597049b2",
@@ -281,24 +281,24 @@
       "text": "**KR 1.2.2** · `0 / 4 revisões trimestrais (100% time)`\n\n[[Manter 100% do time com PDI ativo e clareza de expectativas nos 4 trimestres]]"
     },
     {
-      "id": "24b384c987949fdc",
+      "id": "2030be9ecabce994",
       "type": "text",
       "x": 1460,
       "y": 1460,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Alinhamento documentado de expectativas e critérios de evolução]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (01-04→03-31)\n[[Construção colaborativa de PDIs individuais do time]]"
     },
     {
-      "id": "2030be9ecabce994",
+      "id": "24b384c987949fdc",
       "type": "text",
       "x": 1460,
       "y": 1570,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Construção colaborativa de PDIs individuais do time]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (03-01→03-31)\n[[Alinhamento documentado de expectativas e critérios de evolução]]"
     },
     {
       "id": "a7bae8990237eed7",
@@ -311,34 +311,34 @@
       "text": "**KR 1.2.3** · `0 / 12 sessões de rituais`\n\n[[Sustentar 2 rituais de time (12+ sessões) e 2+ frentes estratégicas autônomas]]"
     },
     {
-      "id": "5402663d212cc685",
+      "id": "b800a1401617fe37",
       "type": "text",
       "x": 1460,
       "y": 1700,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Frentes técnicas estratégicas conduzidas com autonomia pelo time]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (01-04→03-31)\n[[Ritual recorrente de demos técnicas do time]]"
     },
     {
-      "id": "d394b312c3fd7f78",
+      "id": "5402663d212cc685",
       "type": "text",
       "x": 1460,
       "y": 1810,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Ritual recorrente de RFCs blameless e revisão arquitetural]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Contínuo** (04-01→12-31)\n[[Frentes técnicas estratégicas conduzidas com autonomia pelo time]]"
     },
     {
-      "id": "b800a1401617fe37",
+      "id": "d394b312c3fd7f78",
       "type": "text",
       "x": 1460,
       "y": 1920,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Ritual recorrente de demos técnicas do time]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q2** (04-01→04-30)\n[[Ritual recorrente de RFCs blameless e revisão arquitetural]]"
     },
     {
       "id": "d35cfc6f9db27765",
@@ -1020,6 +1020,15 @@
       "color": "#64748B"
     },
     {
+      "id": "800e4458db120f05",
+      "fromNode": "5ce2d165092bd27d",
+      "fromSide": "right",
+      "toNode": "84a31f44b2828716",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
       "id": "8dbc295ce41a9d1a",
       "fromNode": "5ce2d165092bd27d",
       "fromSide": "right",
@@ -1051,15 +1060,6 @@
       "fromNode": "5ce2d165092bd27d",
       "fromSide": "right",
       "toNode": "2f74a7745448599e",
-      "toSide": "left",
-      "toEnd": "arrow",
-      "color": "#64748B"
-    },
-    {
-      "id": "800e4458db120f05",
-      "fromNode": "5ce2d165092bd27d",
-      "fromSide": "right",
-      "toNode": "84a31f44b2828716",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
@@ -1128,6 +1128,15 @@
       "color": "#64748B"
     },
     {
+      "id": "d52878df76c9bad9",
+      "fromNode": "83159a487600013b",
+      "fromSide": "right",
+      "toNode": "2030be9ecabce994",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
       "id": "4dc8711741e57316",
       "fromNode": "83159a487600013b",
       "fromSide": "right",
@@ -1137,10 +1146,10 @@
       "color": "#64748B"
     },
     {
-      "id": "d52878df76c9bad9",
-      "fromNode": "83159a487600013b",
+      "id": "5b4f284dd9124eff",
+      "fromNode": "a7bae8990237eed7",
       "fromSide": "right",
-      "toNode": "2030be9ecabce994",
+      "toNode": "b800a1401617fe37",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
@@ -1159,15 +1168,6 @@
       "fromNode": "a7bae8990237eed7",
       "fromSide": "right",
       "toNode": "d394b312c3fd7f78",
-      "toSide": "left",
-      "toEnd": "arrow",
-      "color": "#64748B"
-    },
-    {
-      "id": "5b4f284dd9124eff",
-      "fromNode": "a7bae8990237eed7",
-      "fromSide": "right",
-      "toNode": "b800a1401617fe37",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
