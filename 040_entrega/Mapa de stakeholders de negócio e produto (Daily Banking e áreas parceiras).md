@@ -4,10 +4,11 @@ trilha: Negócio e Produto
 resultado:
   - "[[Mapear 100% dos stakeholders-chave e realizar 24+ conversas estruturadas com negócio e produto]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q1
+startDate: 2027-01-04
+dueDate: 2027-02-28
 tags:
   - pdp-2027
   - entrega

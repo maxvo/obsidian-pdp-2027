@@ -4,10 +4,11 @@ trilha: Eng. Software e SRE
 resultado:
   - "[[Garantir 100% dos serviços críticos com SLIs-SLOs, postmortems blameless e modelo de capacidade]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q1
+startDate: 2027-01-04
+dueDate: 2027-02-28
 tags:
   - pdp-2027
   - entrega

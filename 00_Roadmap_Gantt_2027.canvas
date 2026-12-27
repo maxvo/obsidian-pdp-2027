@@ -16,7 +16,7 @@
       "x": -444,
       "y": 1008,
       "width": 4150,
-      "height": 280,
+      "height": 616,
       "color": "#64748B",
       "label": "F2 — Engenharia de ML, Software e Plataformas"
     },
@@ -24,9 +24,9 @@
       "id": "810f10fa5ceb2f90",
       "type": "group",
       "x": -444,
-      "y": 1344,
+      "y": 1680,
       "width": 4150,
-      "height": 280,
+      "height": 504,
       "color": "#64748B",
       "label": "F3 — Ciência de Dados e Experimentação"
     },
@@ -34,9 +34,9 @@
       "id": "95e729532a5480cd",
       "type": "group",
       "x": -444,
-      "y": 1680,
+      "y": 2240,
       "width": 4150,
-      "height": 168,
+      "height": 504,
       "color": "#64748B",
       "label": "F4 — Negócio, Produto e Relacionamento"
     },
@@ -376,15 +376,55 @@
       "x": -420,
       "y": 1044,
       "width": 380,
-      "height": 208,
+      "height": 544,
       "color": "#6366F1",
-      "text": "**F2 · Engenharia de ML, Software e Plataformas**\n\n[[010.2_Ser referência técnica em Engenharia de ML, Software e Plataformas|Ser referência técnica em Engenharia de ML, Software e Plataformas]]\n\n📅 `4` agendados · ⏳ `9` sem data · ⏸️ `8` renúncias"
+      "text": "**F2 · Engenharia de ML, Software e Plataformas**\n\n[[010.2_Ser referência técnica em Engenharia de ML, Software e Plataformas|Ser referência técnica em Engenharia de ML, Software e Plataformas]]\n\n📅 `14` agendados · ⏸️ `10` renúncias"
+    },
+    {
+      "id": "1956dca57e14aef2",
+      "type": "text",
+      "x": 30,
+      "y": 1044,
+      "width": 280,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `04/01→31/01` (4s)\n[[Roadmap de Plataforma como Produto - T1]]"
+    },
+    {
+      "id": "0d6136b3d59722d8",
+      "type": "text",
+      "x": 30,
+      "y": 1156,
+      "width": 560,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `04/01→28/02` (8s)\n[[Definição de SLIs, SLOs e Error Budgets dos serviços críticos]]"
+    },
+    {
+      "id": "78b74cf972fb83db",
+      "type": "text",
+      "x": 310,
+      "y": 1268,
+      "width": 590,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/02→31/03` (8.4s)\n[[Processo de gestão de incidentes e postmortems blameless]]"
+    },
+    {
+      "id": "83faf2a3c0a79799",
+      "type": "text",
+      "x": 900,
+      "y": 1044,
+      "width": 300,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/04→30/04` (4.3s)\n[[Roadmap de Plataforma como Produto - T2]]"
     },
     {
       "id": "27ec82aeb380899b",
       "type": "text",
       "x": 1010,
-      "y": 1044,
+      "y": 1156,
       "width": 280,
       "height": 96,
       "color": "#8B5CF6",
@@ -394,7 +434,7 @@
       "id": "c91f8b049dea08a0",
       "type": "text",
       "x": 1290,
-      "y": 1156,
+      "y": 1044,
       "width": 240,
       "height": 96,
       "color": "#EC4899",
@@ -404,47 +444,127 @@
       "id": "e9303e18efe7878a",
       "type": "text",
       "x": 1360,
-      "y": 1044,
+      "y": 1156,
       "width": 490,
       "height": 96,
       "color": "#8B5CF6",
       "text": "📚 **P0** · 📋 · `17/05→04/07` (7s)\n[[Databricks ML Stack - Feature Store UC, MLflow, Data Profiling e Model Serving]]"
     },
     {
+      "id": "2656647ed010e54a",
+      "type": "text",
+      "x": 1810,
+      "y": 1044,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/07→31/07` (4.4s)\n[[Matriz comparativa de trade-offs - Infraestrutura atual vs Databricks]]"
+    },
+    {
+      "id": "afb150bdc67a8adb",
+      "type": "text",
+      "x": 1810,
+      "y": 1268,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/07→31/07` (4.4s)\n[[Roadmap de Plataforma como Produto - T3]]"
+    },
+    {
+      "id": "20f8a0d1aa542d90",
+      "type": "text",
+      "x": 1810,
+      "y": 1380,
+      "width": 920,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/07→30/09` (13.1s)\n[[Modelo de gestão de capacidade e redução de toil (Produto x SRE)]]"
+    },
+    {
       "id": "9be4f921fa08ba25",
       "type": "text",
       "x": 1850,
-      "y": 1156,
+      "y": 1492,
       "width": 280,
       "height": 96,
       "color": "#8B5CF6",
       "text": "📚 **P0** · 📋 · `05/07→01/08` (4s)\n[[Databricks Well-Architected Framework e FinOps]]"
     },
     {
+      "id": "bf099eabe5ad1a55",
+      "type": "text",
+      "x": 2730,
+      "y": 1044,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/10→31/10` (4.4s)\n[[Roadmap de Plataforma como Produto - T4]]"
+    },
+    {
+      "id": "dd3cbf14f53057ed",
+      "type": "text",
+      "x": 2730,
+      "y": 1156,
+      "width": 920,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/10→31/12` (13.1s)\n[[Mapeamento de jornadas críticas (Golden Paths) da ML Platform e Decision Engine]]"
+    },
+    {
+      "id": "930f98c72b8144c0",
+      "type": "text",
+      "x": 2730,
+      "y": 1268,
+      "width": 920,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/10→31/12` (13.1s)\n[[Métricas de Plataforma como Produto (adoção, self-service e CSAT interno)]]"
+    },
+    {
       "id": "a24dcc1baf9b9c5b",
       "type": "text",
       "x": -420,
-      "y": 1380,
+      "y": 1716,
       "width": 380,
-      "height": 208,
+      "height": 432,
       "color": "#6366F1",
-      "text": "**F3 · Ciência de Dados e Experimentação**\n\n[[010.3_Aprofundar fluência técnica em Ciência de Dados e Experimentação|Aprofundar fluência técnica em Ciência de Dados e Experimentação]]\n\n📅 `3` agendados · ⏳ `3` sem data · ⏸️ `3` renúncias"
+      "text": "**F3 · Ciência de Dados e Experimentação**\n\n[[010.3_Aprofundar fluência técnica em Ciência de Dados e Experimentação|Aprofundar fluência técnica em Ciência de Dados e Experimentação]]\n\n📅 `6` agendados · ⏸️ `3` renúncias"
+    },
+    {
+      "id": "f1a55dd385f8f30a",
+      "type": "text",
+      "x": 2120,
+      "y": 1716,
+      "width": 610,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/08→30/09` (8.7s)\n[[Sessões de análise gerencial de modelos em produção (3+ modelos)]]"
     },
     {
       "id": "d21ca8f9eac706e3",
       "type": "text",
       "x": 2130,
-      "y": 1380,
+      "y": 1828,
       "width": 560,
       "height": 96,
       "color": "#8B5CF6",
       "text": "📚 **P0** · 📋 · `02/08→26/09` (8s)\n[[An Introduction to Statistical Learning with Python (ISLP)]]"
     },
     {
+      "id": "7b0515d0a41e5d7a",
+      "type": "text",
+      "x": 2430,
+      "y": 1940,
+      "width": 610,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/09→31/10` (8.7s)\n[[Framework de ponte entre métricas offline e valor de negócio (Model Valuation)]]"
+    },
+    {
       "id": "74b9f9ceb932479e",
       "type": "text",
       "x": 2690,
-      "y": 1492,
+      "y": 2052,
       "width": 280,
       "height": 96,
       "color": "#8B5CF6",
@@ -454,31 +574,151 @@
       "id": "cb014e886df17aa7",
       "type": "text",
       "x": 2970,
-      "y": 1380,
+      "y": 1716,
       "width": 420,
       "height": 96,
       "color": "#8B5CF6",
       "text": "📚 **P0** · 📋 · `25/10→05/12` (6s)\n[[Trustworthy Online Controlled Experiments - Kohavi, Tang e Xu]]"
     },
     {
+      "id": "53e86eda00d60e0f",
+      "type": "text",
+      "x": 3040,
+      "y": 1828,
+      "width": 610,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/11→31/12` (8.7s)\n[[Guia gerencial de experimentação online e impacto incremental para personalização]]"
+    },
+    {
       "id": "91c809371f3560c9",
       "type": "text",
       "x": -420,
-      "y": 1716,
+      "y": 2276,
       "width": 380,
-      "height": 110,
+      "height": 432,
       "color": "#6366F1",
-      "text": "**F4 · Negócio, Produto e Relacionamento**\n\n[[010.4_Fortalecer relacionamento, visão de negócio e produto|Fortalecer relacionamento, visão de negócio e produto]]\n\n📅 `0` agendados · ⏳ `6` sem data · ⏸️ `2` renúncias"
+      "text": "**F4 · Negócio, Produto e Relacionamento**\n\n[[010.4_Fortalecer relacionamento, visão de negócio e produto|Fortalecer relacionamento, visão de negócio e produto]]\n\n📅 `12` agendados · ⏸️ `2` renúncias"
     },
     {
-      "id": "825d64822775beeb",
+      "id": "8ecd8917bcfff2fd",
       "type": "text",
-      "x": 20,
-      "y": 1716,
-      "width": 520,
+      "x": 30,
+      "y": 2276,
+      "width": 280,
       "height": 96,
-      "color": "#64748B",
-      "text": "*Nenhum item com data alocada ainda neste pilar.*\nDefina `startDate` e `dueDate` em [[00_Entregas_2027.base]] e rode `gerar_roadmap_gantt.py`."
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `04/01→31/01` (4s)\n[[Mapa de indicadores e jornadas das 3 verticais de Daily Banking (Contas, Cartões e Pagamentos)]]"
+    },
+    {
+      "id": "de0710b2eac8d6f4",
+      "type": "text",
+      "x": 30,
+      "y": 2388,
+      "width": 560,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `04/01→28/02` (8s)\n[[Mapa de stakeholders de negócio e produto (Daily Banking e áreas parceiras)]]"
+    },
+    {
+      "id": "2a21dd09cd41c622",
+      "type": "text",
+      "x": 310,
+      "y": 2500,
+      "width": 280,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/02→28/02` (4s)\n[[Alinhamento e descoberta com áreas de negócio - T1]]"
+    },
+    {
+      "id": "a141b19906c89cae",
+      "type": "text",
+      "x": 310,
+      "y": 2612,
+      "width": 3340,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/02→31/12` (47.7s)\n[[Portfólio de oportunidades de negócio identificadas com stakeholders (3+ oportunidades)]]"
+    },
+    {
+      "id": "dc56604e0bffbe1e",
+      "type": "text",
+      "x": 590,
+      "y": 2276,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/03→31/03` (4.4s)\n[[Business review do ecossistema em linguagem de valor - T1]]"
+    },
+    {
+      "id": "49124abc82ccab1c",
+      "type": "text",
+      "x": 1200,
+      "y": 2276,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/05→31/05` (4.4s)\n[[Alinhamento e descoberta com áreas de negócio - T2]]"
+    },
+    {
+      "id": "310cf0711a13ff80",
+      "type": "text",
+      "x": 1510,
+      "y": 2388,
+      "width": 300,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/06→30/06` (4.3s)\n[[Business review do ecossistema em linguagem de valor - T2]]"
+    },
+    {
+      "id": "d4cd7055523a7787",
+      "type": "text",
+      "x": 2120,
+      "y": 2276,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/08→31/08` (4.4s)\n[[Alinhamento e descoberta com áreas de negócio - T3]]"
+    },
+    {
+      "id": "8bd871555eb2f7bf",
+      "type": "text",
+      "x": 2430,
+      "y": 2388,
+      "width": 300,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/09→30/09` (4.3s)\n[[Business review do ecossistema em linguagem de valor - T3]]"
+    },
+    {
+      "id": "782bf9542809b328",
+      "type": "text",
+      "x": 2730,
+      "y": 2276,
+      "width": 920,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/10→31/12` (13.1s)\n[[Estudo de cases e alavancas de negócio da personalização no Decision Engine (3+ cases)]]"
+    },
+    {
+      "id": "7fd2615af5a25617",
+      "type": "text",
+      "x": 3040,
+      "y": 2388,
+      "width": 300,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/11→30/11` (4.3s)\n[[Alinhamento e descoberta com áreas de negócio - T4]]"
+    },
+    {
+      "id": "200fa79b9341fe48",
+      "type": "text",
+      "x": 3340,
+      "y": 2500,
+      "width": 310,
+      "height": 96,
+      "color": "#10B981",
+      "text": "🎯 **P0** · 📋 · `01/12→31/12` (4.4s)\n[[Business review do ecossistema em linguagem de valor - T4]]"
     }
   ],
   "edges": []

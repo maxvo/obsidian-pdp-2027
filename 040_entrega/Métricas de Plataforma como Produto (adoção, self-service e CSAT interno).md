@@ -4,10 +4,11 @@ trilha: Engenharia de Plataforma
 resultado:
   - "[[Mapear 100% dos Golden Paths, instituir 2+ métricas DevEx-CSAT e revisar roadmap 4x ao ano]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q4
+startDate: 2027-10-01
+dueDate: 2027-12-31
 tags:
   - pdp-2027
   - entrega

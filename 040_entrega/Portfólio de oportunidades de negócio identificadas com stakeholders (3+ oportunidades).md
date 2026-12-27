@@ -4,10 +4,11 @@ trilha: Negócio e Produto
 resultado:
   - "[[Conduzir 4 business reviews trimestrais em linguagem de valor e mapear 3+ oportunidades de negócio]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Contínuo
+startDate: 2027-02-01
+dueDate: 2027-12-31
 tags:
   - pdp-2027
   - entrega

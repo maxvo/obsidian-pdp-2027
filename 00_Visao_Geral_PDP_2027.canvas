@@ -16,7 +16,7 @@
       "x": -40,
       "y": 2090,
       "width": 1980,
-      "height": 2650,
+      "height": 2980,
       "color": "#64748B",
       "label": "F2 — Engenharia de ML, Software e Plataformas"
     },
@@ -24,7 +24,7 @@
       "id": "5a699565ab186b0f",
       "type": "group",
       "x": -40,
-      "y": 4780,
+      "y": 5110,
       "width": 1980,
       "height": 1210,
       "color": "#64748B",
@@ -34,9 +34,9 @@
       "id": "3eb716530b3e7f2a",
       "type": "group",
       "x": -40,
-      "y": 6030,
+      "y": 6360,
       "width": 1980,
-      "height": 1020,
+      "height": 1680,
       "color": "#64748B",
       "label": "F4 — Negócio, Produto e Relacionamento"
     },
@@ -344,7 +344,7 @@
       "id": "d35cfc6f9db27765",
       "type": "text",
       "x": 0,
-      "y": 3345,
+      "y": 3510,
       "width": 340,
       "height": 140,
       "color": "#6366F1",
@@ -438,7 +438,7 @@
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Matriz comparativa de trade-offs - Infraestrutura atual vs Databricks]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q3** (07-01→07-31)\n[[Matriz comparativa de trade-offs - Infraestrutura atual vs Databricks]]"
     },
     {
       "id": "2fce513a2f534078",
@@ -498,33 +498,33 @@
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Definição de SLIs, SLOs e Error Budgets dos serviços críticos]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (01-04→02-28)\n[[Definição de SLIs, SLOs e Error Budgets dos serviços críticos]]"
     },
     {
-      "id": "36d82302a51a19a8",
+      "id": "53db58f93bbd8712",
       "type": "text",
       "x": 1460,
       "y": 3240,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Modelo de gestão de capacidade e redução de toil (Produto x SRE)]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (02-01→03-31)\n[[Processo de gestão de incidentes e postmortems blameless]]"
     },
     {
-      "id": "53db58f93bbd8712",
+      "id": "36d82302a51a19a8",
       "type": "text",
       "x": 1460,
       "y": 3350,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Processo de gestão de incidentes e postmortems blameless]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q3** (07-01→09-30)\n[[Modelo de gestão de capacidade e redução de toil (Produto x SRE)]]"
     },
     {
       "id": "47a11af9c0ee29f7",
       "type": "text",
       "x": 460,
-      "y": 3680,
+      "y": 3845,
       "width": 360,
       "height": 120,
       "color": "#0EA5E9",
@@ -554,47 +554,77 @@
       "id": "e0b38e1f9ba4c888",
       "type": "text",
       "x": 940,
-      "y": 3760,
+      "y": 3925,
       "width": 400,
       "height": 130,
       "color": "#D97706",
       "text": "**KR 2.3.2** · `0 / 4 revisões trimestrais`\n\n[[Mapear 100% dos Golden Paths, instituir 2+ métricas DevEx-CSAT e revisar roadmap 4x ao ano]]"
     },
     {
-      "id": "ca8796eb55a96b75",
+      "id": "3d1b18b92f2ef4ce",
       "type": "text",
       "x": 1460,
       "y": 3670,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Mapeamento de jornadas críticas (Golden Paths) da ML Platform e Decision Engine]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (01-04→01-31)\n[[Roadmap de Plataforma como Produto - T1]]"
     },
     {
-      "id": "ad3a99d4b8d79fe6",
+      "id": "5c37227766a736b7",
       "type": "text",
       "x": 1460,
       "y": 3780,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Métricas de Plataforma como Produto (adoção, self-service e CSAT interno)]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q2** (04-01→04-30)\n[[Roadmap de Plataforma como Produto - T2]]"
     },
     {
-      "id": "cef14238535372d9",
+      "id": "fb89de7ee3d90ad3",
       "type": "text",
       "x": 1460,
       "y": 3890,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Roadmap de Plataforma como Produto com revisão trimestral]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q3** (07-01→07-31)\n[[Roadmap de Plataforma como Produto - T3]]"
+    },
+    {
+      "id": "ca8796eb55a96b75",
+      "type": "text",
+      "x": 1460,
+      "y": 4000,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (10-01→12-31)\n[[Mapeamento de jornadas críticas (Golden Paths) da ML Platform e Decision Engine]]"
+    },
+    {
+      "id": "ad3a99d4b8d79fe6",
+      "type": "text",
+      "x": 1460,
+      "y": 4110,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (10-01→12-31)\n[[Métricas de Plataforma como Produto (adoção, self-service e CSAT interno)]]"
+    },
+    {
+      "id": "77613e95922f16ad",
+      "type": "text",
+      "x": 1460,
+      "y": 4220,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (10-01→10-31)\n[[Roadmap de Plataforma como Produto - T4]]"
     },
     {
       "id": "0ca9d494d9e9173b",
       "type": "text",
       "x": 460,
-      "y": 4310,
+      "y": 4640,
       "width": 360,
       "height": 120,
       "color": "#0EA5E9",
@@ -604,7 +634,7 @@
       "id": "f944ad462c369536",
       "type": "text",
       "x": 940,
-      "y": 4185,
+      "y": 4515,
       "width": 400,
       "height": 130,
       "color": "#D97706",
@@ -614,7 +644,7 @@
       "id": "8dd61bd53146e536",
       "type": "text",
       "x": 1460,
-      "y": 4040,
+      "y": 4370,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -624,7 +654,7 @@
       "id": "d673c538a0177814",
       "type": "text",
       "x": 1460,
-      "y": 4150,
+      "y": 4480,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -634,17 +664,17 @@
       "id": "24ccde8add37ed57",
       "type": "text",
       "x": 1460,
-      "y": 4260,
+      "y": 4590,
       "width": 440,
       "height": 90,
-      "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Checklist gerencial de governança e prontidão de GenAI em produção]]"
+      "color": "#64748B",
+      "text": "⏸️ `renúncia` · 🎯 `entrega` · 📋 backlog\n[[Checklist gerencial de governança e prontidão de GenAI em produção]]"
     },
     {
       "id": "7ce2c51c1b3ed6fa",
       "type": "text",
       "x": 1460,
-      "y": 4370,
+      "y": 4700,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -654,7 +684,7 @@
       "id": "0e2ec39e0d732576",
       "type": "text",
       "x": 940,
-      "y": 4535,
+      "y": 4865,
       "width": 400,
       "height": 130,
       "color": "#D97706",
@@ -664,7 +694,7 @@
       "id": "12e23e77188c0f41",
       "type": "text",
       "x": 1460,
-      "y": 4500,
+      "y": 4830,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -674,17 +704,17 @@
       "id": "25b529031a3fdee8",
       "type": "text",
       "x": 1460,
-      "y": 4610,
+      "y": 4940,
       "width": 440,
       "height": 90,
-      "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Mapa de possibilidades e trade-offs de arquiteturas híbridas]]"
+      "color": "#64748B",
+      "text": "⏸️ `renúncia` · 🎯 `entrega` · 📋 backlog\n[[Mapa de possibilidades e trade-offs de arquiteturas híbridas]]"
     },
     {
       "id": "17bdb9543fd0cb60",
       "type": "text",
       "x": 0,
-      "y": 5315,
+      "y": 5645,
       "width": 340,
       "height": 140,
       "color": "#6366F1",
@@ -694,7 +724,7 @@
       "id": "c8f0012e2b0f89ba",
       "type": "text",
       "x": 460,
-      "y": 5000,
+      "y": 5330,
       "width": 360,
       "height": 120,
       "color": "#0EA5E9",
@@ -704,17 +734,27 @@
       "id": "23f2211f312b8654",
       "type": "text",
       "x": 940,
-      "y": 4910,
+      "y": 5240,
       "width": 400,
       "height": 130,
       "color": "#D97706",
       "text": "**KR 3.1.1** · `0 / 5 livros e análises`\n\n[[Concluir 2 livros de ML clássico e tabular e realizar 3+ sessões de análise de modelos em produção]]"
     },
     {
+      "id": "0ec0a18e8818a909",
+      "type": "text",
+      "x": 1460,
+      "y": 5150,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q3** (08-01→09-30)\n[[Sessões de análise gerencial de modelos em produção (3+ modelos)]]"
+    },
+    {
       "id": "63f53de972fc7314",
       "type": "text",
       "x": 1460,
-      "y": 4820,
+      "y": 5260,
       "width": 440,
       "height": 90,
       "color": "#8B5CF6",
@@ -724,27 +764,17 @@
       "id": "2bbeca3dd778bdb0",
       "type": "text",
       "x": 1460,
-      "y": 4930,
+      "y": 5370,
       "width": 440,
       "height": 90,
       "color": "#64748B",
       "text": "⏸️ `renúncia` · 📚 `estudo` · 📋 backlog\n[[Machine Learning for Tabular Data - Mark Ryan e Luca Massaron]]"
     },
     {
-      "id": "0ec0a18e8818a909",
-      "type": "text",
-      "x": 1460,
-      "y": 5040,
-      "width": 440,
-      "height": 90,
-      "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Sessões de análise gerencial de modelos em produção (3+ modelos)]]"
-    },
-    {
       "id": "907eefb18cb377e5",
       "type": "text",
       "x": 940,
-      "y": 5170,
+      "y": 5500,
       "width": 400,
       "height": 130,
       "color": "#D97706",
@@ -754,17 +784,17 @@
       "id": "9be65c73003c466e",
       "type": "text",
       "x": 1460,
-      "y": 5170,
+      "y": 5500,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Framework de ponte entre métricas offline e valor de negócio (Model Valuation)]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (09-01→10-31)\n[[Framework de ponte entre métricas offline e valor de negócio (Model Valuation)]]"
     },
     {
       "id": "d27e6c84e31b7657",
       "type": "text",
       "x": 460,
-      "y": 5595,
+      "y": 5925,
       "width": 360,
       "height": 120,
       "color": "#0EA5E9",
@@ -774,7 +804,7 @@
       "id": "fff02c7a36322909",
       "type": "text",
       "x": 940,
-      "y": 5505,
+      "y": 5835,
       "width": 400,
       "height": 130,
       "color": "#D97706",
@@ -784,7 +814,7 @@
       "id": "218c6ff9bf1cba10",
       "type": "text",
       "x": 1460,
-      "y": 5360,
+      "y": 5690,
       "width": 440,
       "height": 90,
       "color": "#8B5CF6",
@@ -794,7 +824,7 @@
       "id": "9665b7d3310a9a1d",
       "type": "text",
       "x": 1460,
-      "y": 5470,
+      "y": 5800,
       "width": 440,
       "height": 90,
       "color": "#8B5CF6",
@@ -804,7 +834,7 @@
       "id": "c5966d2cf85c97cd",
       "type": "text",
       "x": 1460,
-      "y": 5580,
+      "y": 5910,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -814,7 +844,7 @@
       "id": "593596102f34b093",
       "type": "text",
       "x": 1460,
-      "y": 5690,
+      "y": 6020,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -824,7 +854,7 @@
       "id": "e3487ddee3c2e4fc",
       "type": "text",
       "x": 940,
-      "y": 5820,
+      "y": 6150,
       "width": 400,
       "height": 130,
       "color": "#D97706",
@@ -834,17 +864,17 @@
       "id": "dcaf5850515295b5",
       "type": "text",
       "x": 1460,
-      "y": 5820,
+      "y": 6150,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Guia gerencial de experimentação online e impacto incremental para personalização]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (11-01→12-31)\n[[Guia gerencial de experimentação online e impacto incremental para personalização]]"
     },
     {
       "id": "a38e148e0089b737",
       "type": "text",
       "x": 0,
-      "y": 6470,
+      "y": 7130,
       "width": 340,
       "height": 140,
       "color": "#6366F1",
@@ -854,7 +884,7 @@
       "id": "af96596f26a07d7d",
       "type": "text",
       "x": 460,
-      "y": 6230,
+      "y": 6890,
       "width": 360,
       "height": 120,
       "color": "#0EA5E9",
@@ -864,67 +894,127 @@
       "id": "aa0fb5dd97e8cef3",
       "type": "text",
       "x": 940,
-      "y": 6105,
+      "y": 6600,
       "width": 400,
       "height": 130,
       "color": "#D97706",
       "text": "**KR 4.1.1** · `0 / 24 conversas`\n\n[[Mapear 100% dos stakeholders-chave e realizar 24+ conversas estruturadas com negócio e produto]]"
     },
     {
-      "id": "b63fa83b8325a410",
-      "type": "text",
-      "x": 1460,
-      "y": 6070,
-      "width": 440,
-      "height": 90,
-      "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Cadência recorrente de agendas de descoberta e alinhamento com áreas de negócio]]"
-    },
-    {
       "id": "6f12b95ad837725e",
       "type": "text",
       "x": 1460,
-      "y": 6180,
+      "y": 6400,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Mapa de stakeholders de negócio e produto (Daily Banking e áreas parceiras)]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (01-04→02-28)\n[[Mapa de stakeholders de negócio e produto (Daily Banking e áreas parceiras)]]"
+    },
+    {
+      "id": "9ad1a6d0f46053e5",
+      "type": "text",
+      "x": 1460,
+      "y": 6510,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (02-01→02-28)\n[[Alinhamento e descoberta com áreas de negócio - T1]]"
+    },
+    {
+      "id": "2e4ce36555cdf1da",
+      "type": "text",
+      "x": 1460,
+      "y": 6620,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q2** (05-01→05-31)\n[[Alinhamento e descoberta com áreas de negócio - T2]]"
+    },
+    {
+      "id": "0c1933c4b8d4365f",
+      "type": "text",
+      "x": 1460,
+      "y": 6730,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q3** (08-01→08-31)\n[[Alinhamento e descoberta com áreas de negócio - T3]]"
+    },
+    {
+      "id": "e3abb2b6d1642689",
+      "type": "text",
+      "x": 1460,
+      "y": 6840,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (11-01→11-30)\n[[Alinhamento e descoberta com áreas de negócio - T4]]"
     },
     {
       "id": "f172486324c5b431",
       "type": "text",
       "x": 940,
-      "y": 6345,
+      "y": 7170,
       "width": 400,
       "height": 130,
       "color": "#D97706",
       "text": "**KR 4.1.2** · `0 / 7 reviews e oportunidades`\n\n[[Conduzir 4 business reviews trimestrais em linguagem de valor e mapear 3+ oportunidades de negócio]]"
     },
     {
-      "id": "22bd744769e8c87a",
-      "type": "text",
-      "x": 1460,
-      "y": 6310,
-      "width": 440,
-      "height": 90,
-      "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Business reviews trimestrais do ecossistema em linguagem de valor]]"
-    },
-    {
       "id": "5c26accd8b5ab54a",
       "type": "text",
       "x": 1460,
-      "y": 6420,
+      "y": 6970,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Portfólio de oportunidades de negócio identificadas com stakeholders (3+ oportunidades)]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Contínuo** (02-01→12-31)\n[[Portfólio de oportunidades de negócio identificadas com stakeholders (3+ oportunidades)]]"
+    },
+    {
+      "id": "f51552ef8cdcc827",
+      "type": "text",
+      "x": 1460,
+      "y": 7080,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (03-01→03-31)\n[[Business review do ecossistema em linguagem de valor - T1]]"
+    },
+    {
+      "id": "796096ff6c8d8fc9",
+      "type": "text",
+      "x": 1460,
+      "y": 7190,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q2** (06-01→06-30)\n[[Business review do ecossistema em linguagem de valor - T2]]"
+    },
+    {
+      "id": "2aca2fc45f87e230",
+      "type": "text",
+      "x": 1460,
+      "y": 7300,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q3** (09-01→09-30)\n[[Business review do ecossistema em linguagem de valor - T3]]"
+    },
+    {
+      "id": "6a601fdacd8bd635",
+      "type": "text",
+      "x": 1460,
+      "y": 7410,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (12-01→12-31)\n[[Business review do ecossistema em linguagem de valor - T4]]"
     },
     {
       "id": "070ba1c02af945ce",
       "type": "text",
       "x": 460,
-      "y": 6730,
+      "y": 7720,
       "width": 360,
       "height": 120,
       "color": "#0EA5E9",
@@ -934,7 +1024,7 @@
       "id": "81f8c5be577064a9",
       "type": "text",
       "x": 940,
-      "y": 6605,
+      "y": 7595,
       "width": 400,
       "height": 130,
       "color": "#D97706",
@@ -944,7 +1034,7 @@
       "id": "2ed26720c98b870f",
       "type": "text",
       "x": 1460,
-      "y": 6570,
+      "y": 7560,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -954,7 +1044,7 @@
       "id": "c6d0e61d18a9e649",
       "type": "text",
       "x": 1460,
-      "y": 6680,
+      "y": 7670,
       "width": 440,
       "height": 90,
       "color": "#64748B",
@@ -964,31 +1054,31 @@
       "id": "e2c0b8f87654f7e5",
       "type": "text",
       "x": 940,
-      "y": 6845,
+      "y": 7835,
       "width": 400,
       "height": 130,
       "color": "#D97706",
       "text": "**KR 4.2.2** · `0 / 6 verticais e cases`\n\n[[Mapear 100% dos indicadores das 3 verticais de Daily Banking e validar 3+ cases de impacto]]"
     },
     {
-      "id": "a158e4efc07fb0d6",
-      "type": "text",
-      "x": 1460,
-      "y": 6810,
-      "width": 440,
-      "height": 90,
-      "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Estudo de cases e alavancas de negócio da personalização no Decision Engine (3+ cases)]]"
-    },
-    {
       "id": "d1dd9712b0952d2c",
       "type": "text",
       "x": 1460,
-      "y": 6920,
+      "y": 7800,
       "width": 440,
       "height": 90,
       "color": "#10B981",
-      "text": "🎯 `entrega` · 📋 backlog\n[[Mapa de indicadores e jornadas das 3 verticais de Daily Banking (Contas, Cartões e Pagamentos)]]"
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q1** (01-04→01-31)\n[[Mapa de indicadores e jornadas das 3 verticais de Daily Banking (Contas, Cartões e Pagamentos)]]"
+    },
+    {
+      "id": "a158e4efc07fb0d6",
+      "type": "text",
+      "x": 1460,
+      "y": 7910,
+      "width": 440,
+      "height": 90,
+      "color": "#10B981",
+      "text": "🎯 `entrega` · **P0** · 📋 backlog · **Q4** (10-01→12-31)\n[[Estudo de cases e alavancas de negócio da personalização no Decision Engine (3+ cases)]]"
     }
   ],
   "edges": [
@@ -1317,19 +1407,19 @@
       "color": "#64748B"
     },
     {
-      "id": "bfaf0ce550b2aa5c",
+      "id": "6eab7f093a1505b0",
       "fromNode": "9989ecc7df942c62",
       "fromSide": "right",
-      "toNode": "36d82302a51a19a8",
+      "toNode": "53db58f93bbd8712",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
     },
     {
-      "id": "6eab7f093a1505b0",
+      "id": "bfaf0ce550b2aa5c",
       "fromNode": "9989ecc7df942c62",
       "fromSide": "right",
-      "toNode": "53db58f93bbd8712",
+      "toNode": "36d82302a51a19a8",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
@@ -1362,6 +1452,33 @@
       "color": "#64748B"
     },
     {
+      "id": "2015d72f82f06738",
+      "fromNode": "e0b38e1f9ba4c888",
+      "fromSide": "right",
+      "toNode": "3d1b18b92f2ef4ce",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "5839ed7c1f4f46b1",
+      "fromNode": "e0b38e1f9ba4c888",
+      "fromSide": "right",
+      "toNode": "5c37227766a736b7",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "a421ff2dde680429",
+      "fromNode": "e0b38e1f9ba4c888",
+      "fromSide": "right",
+      "toNode": "fb89de7ee3d90ad3",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
       "id": "3f4ba6eae002fcc4",
       "fromNode": "e0b38e1f9ba4c888",
       "fromSide": "right",
@@ -1380,10 +1497,10 @@
       "color": "#64748B"
     },
     {
-      "id": "0689edf1d9fc7e1f",
+      "id": "7ff7d9678c9ab167",
       "fromNode": "e0b38e1f9ba4c888",
       "fromSide": "right",
-      "toNode": "cef14238535372d9",
+      "toNode": "77613e95922f16ad",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
@@ -1515,6 +1632,15 @@
       "color": "#64748B"
     },
     {
+      "id": "7f19199c51d5962c",
+      "fromNode": "23f2211f312b8654",
+      "fromSide": "right",
+      "toNode": "0ec0a18e8818a909",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
       "id": "080d2d0082d9b2a6",
       "fromNode": "23f2211f312b8654",
       "fromSide": "right",
@@ -1528,15 +1654,6 @@
       "fromNode": "23f2211f312b8654",
       "fromSide": "right",
       "toNode": "2bbeca3dd778bdb0",
-      "toSide": "left",
-      "toEnd": "arrow",
-      "color": "#64748B"
-    },
-    {
-      "id": "7f19199c51d5962c",
-      "fromNode": "23f2211f312b8654",
-      "fromSide": "right",
-      "toNode": "0ec0a18e8818a909",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
@@ -1650,15 +1767,6 @@
       "color": "#64748B"
     },
     {
-      "id": "4070225799156325",
-      "fromNode": "aa0fb5dd97e8cef3",
-      "fromSide": "right",
-      "toNode": "b63fa83b8325a410",
-      "toSide": "left",
-      "toEnd": "arrow",
-      "color": "#64748B"
-    },
-    {
       "id": "7e93fa19e7164e1e",
       "fromNode": "aa0fb5dd97e8cef3",
       "fromSide": "right",
@@ -1668,10 +1776,37 @@
       "color": "#64748B"
     },
     {
-      "id": "e2c8d3779c0bd44e",
-      "fromNode": "f172486324c5b431",
+      "id": "2c1d9351cb1ce514",
+      "fromNode": "aa0fb5dd97e8cef3",
       "fromSide": "right",
-      "toNode": "22bd744769e8c87a",
+      "toNode": "9ad1a6d0f46053e5",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "ecb66ed8c26f8ac1",
+      "fromNode": "aa0fb5dd97e8cef3",
+      "fromSide": "right",
+      "toNode": "2e4ce36555cdf1da",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "a127f8f2e3c2f777",
+      "fromNode": "aa0fb5dd97e8cef3",
+      "fromSide": "right",
+      "toNode": "0c1933c4b8d4365f",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "74e203e510849867",
+      "fromNode": "aa0fb5dd97e8cef3",
+      "fromSide": "right",
+      "toNode": "e3abb2b6d1642689",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
@@ -1681,6 +1816,42 @@
       "fromNode": "f172486324c5b431",
       "fromSide": "right",
       "toNode": "5c26accd8b5ab54a",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "3524fdf0837c4cf8",
+      "fromNode": "f172486324c5b431",
+      "fromSide": "right",
+      "toNode": "f51552ef8cdcc827",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "1bc62c5d246c1d58",
+      "fromNode": "f172486324c5b431",
+      "fromSide": "right",
+      "toNode": "796096ff6c8d8fc9",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "82f362571b266c80",
+      "fromNode": "f172486324c5b431",
+      "fromSide": "right",
+      "toNode": "2aca2fc45f87e230",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "#64748B"
+    },
+    {
+      "id": "3d4fdfd25bce6368",
+      "fromNode": "f172486324c5b431",
+      "fromSide": "right",
+      "toNode": "6a601fdacd8bd635",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
@@ -1722,19 +1893,19 @@
       "color": "#64748B"
     },
     {
-      "id": "b94a7fc865d30b72",
+      "id": "4a0a0babace2c6c1",
       "fromNode": "e2c0b8f87654f7e5",
       "fromSide": "right",
-      "toNode": "a158e4efc07fb0d6",
+      "toNode": "d1dd9712b0952d2c",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"
     },
     {
-      "id": "4a0a0babace2c6c1",
+      "id": "b94a7fc865d30b72",
       "fromNode": "e2c0b8f87654f7e5",
       "fromSide": "right",
-      "toNode": "d1dd9712b0952d2c",
+      "toNode": "a158e4efc07fb0d6",
       "toSide": "left",
       "toEnd": "arrow",
       "color": "#64748B"

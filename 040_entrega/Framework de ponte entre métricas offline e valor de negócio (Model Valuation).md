@@ -4,10 +4,11 @@ trilha: Advanced Analytics
 resultado:
   - "[[Consolidar 1 framework gerencial de Model Valuation para 100% das famílias de modelos]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q4
+startDate: 2027-09-01
+dueDate: 2027-10-31
 tags:
   - pdp-2027
   - entrega

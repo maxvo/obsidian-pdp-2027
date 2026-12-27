@@ -4,10 +4,11 @@ trilha: Advanced Analytics
 resultado:
   - "[[Estruturar 1 guia gerencial de experimentação e impacto incremental para o Decision Engine]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q4
+startDate: 2027-11-01
+dueDate: 2027-12-31
 tags:
   - pdp-2027
   - entrega

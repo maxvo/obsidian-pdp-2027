@@ -4,10 +4,11 @@ trilha: Negócio e Produto
 resultado:
   - "[[Mapear 100% dos indicadores das 3 verticais de Daily Banking e validar 3+ cases de impacto]]"
 tipo: entrega
+prioridade: P0
 status: backlog
-quarter:
-startDate:
-dueDate:
+quarter: Q4
+startDate: 2027-10-01
+dueDate: 2027-12-31
 tags:
   - pdp-2027
   - entrega
